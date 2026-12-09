@@ -1,0 +1,298 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>TikTok 达人营销情报工作台 · Phase 1</title>
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<div class="app">
+  <!-- ============ Sidebar ============ -->
+  <aside class="sidebar">
+    <div class="brand">
+      <div class="brand-mark">TI</div>
+      <div>
+        <div class="brand-name">TikTok 情报工作台</div>
+        <div class="brand-sub">Creator Intel & BD Suite</div>
+      </div>
+    </div>
+
+    <div class="nav-label">总览</div>
+    <div class="nav-item active" data-page="home"><span class="ico">◫</span>首页情报总览</div>
+
+    <div class="nav-label">核心模块</div>
+    <div class="nav-item" data-page="videos"><span class="ico">▶</span>竞品热门视频</div>
+    <div class="nav-item" data-page="radar"><span class="ico">⌁</span>趋势雷达</div>
+    <div class="nav-item" data-page="bd"><span class="ico">◎</span>达人 BD 助手</div>
+
+    <div class="nav-label">智能工具</div>
+    <div class="nav-item" data-page="lab"><span class="ico">✦</span>AI 脚本实验室</div>
+    <div class="nav-item" data-page="copilot"><span class="ico">◍</span>BD Copilot<span class="badge">AI</span></div>
+
+    <div class="sidebar-foot">
+      <div><span class="dot"></span>Phase 1 · UI 原型</div>
+      <div style="margin-top:5px;">数据分级：DEMO / REAL / AI / EST / N/A</div>
+    </div>
+  </aside>
+
+  <!-- ============ Main ============ -->
+  <main class="main">
+    <header class="topbar">
+      <div class="crumb" id="crumb">工作台 / <b>首页情报总览</b></div>
+      <div class="topbar-spacer"></div>
+      <div class="search-global"><span>⌕</span><input id="globalSearch" placeholder="全局搜索：关键词 / 达人 / 话术…"></div>
+      <button class="global-ai-btn" id="globalAiBtn">✦ 全局 AI</button>
+    </header>
+
+    <div class="content">
+      <div class="demo-banner">
+        <span class="db-icon">⚠</span>
+        <div><b>演示数据模式</b> — 当前所有数据均为 <b>DEMO</b> 演示数据，仅用于 Phase 1 界面与交互测试，<b>不是真实采集结果</b>，不得作为决策依据。每条记录均带 DEMO 标记。</div>
+      </div>
+
+      <!-- ========== PAGE: HOME ========== -->
+      <section class="page active" id="page-home">
+        <div class="page-head">
+          <div>
+            <div class="page-title">首页情报总览</div>
+            <div class="page-desc" id="homeDesc">聚焦有价值的新趋势 · 数据更新时间 2026-12-08 10:20（演示）</div>
+          </div>
+          <div class="page-head-right">
+            <button class="btn sm" onclick="App.go('videos')">查看全部视频 →</button>
+          </div>
+        </div>
+
+        <div class="kpi-grid" id="kpiGrid"></div>
+
+        <div class="grid-2">
+          <div class="card">
+            <div class="card-head">
+              <div class="card-title">最新竞品视频</div>
+              <div class="card-head-right"><span class="mini-note" id="homeVideoTag">演示数据</span><button class="btn sm" onclick="App.go('videos')">更多</button></div>
+            </div>
+            <div class="card-body"><div class="video-grid" id="homeVideos"></div></div>
+          </div>
+
+          <div class="stack">
+            <div class="card">
+              <div class="card-head"><div class="card-title">AI 今日内容机会</div><span class="ai-tag" id="homeOppTag" style="margin-left:auto;">AI 分析 · 演示</span></div>
+              <div class="card-body" id="homeOpps"></div>
+            </div>
+            <div class="card">
+              <div class="card-head"><div class="card-title">趋势预警</div></div>
+              <div class="card-body" id="homeAlerts"></div>
+            </div>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-head"><div class="card-title">各模块数据更新状态</div><span class="mini-note" style="margin-left:auto;">来源 / 最近成功采集 / 状态</span></div>
+          <div class="card-body" style="padding:0 18px 8px;"><table class="data" id="statusTable"></table></div>
+        </div>
+      </section>
+
+      <!-- ========== PAGE: VIDEOS ========== -->
+      <section class="page" id="page-videos">
+        <div class="page-head">
+          <div>
+            <div class="page-title">竞品热门视频</div>
+            <div class="page-desc">监控 HALARA / YEOREO / YEOREO Shop 及同品类竞品 · 支持播放量、互动率、发布时间、增长趋势排序</div>
+          </div>
+          <div class="page-head-right">
+            <button class="btn sm" id="favToggle">☆ 仅看收藏</button>
+            <button class="btn sm primary" onclick="App.go('lab')">✦ 生成脚本</button>
+          </div>
+        </div>
+
+        <div class="filter-bar">
+          <div class="filter-group">
+            <span class="filter-label">竞品品牌</span>
+            <div id="brandChips" style="display:flex;gap:6px;flex-wrap:wrap;"></div>
+          </div>
+          <div class="filter-sep"></div>
+          <div class="filter-group"><span class="filter-label">内容类型</span>
+            <select class="ctl" id="typeFilter"><option value="all">全部类型</option></select>
+          </div>
+          <div class="filter-sep"></div>
+          <div class="filter-group"><span class="filter-label">排序</span>
+            <select class="ctl" id="sortFilter">
+              <option value="views">播放量</option>
+              <option value="engagement">互动率</option>
+              <option value="date">发布时间</option>
+              <option value="growth">增长趋势</option>
+            </select>
+          </div>
+          <div class="filter-sep"></div>
+          <div class="filter-group"><span class="filter-label">搜索</span><input class="ctl" id="videoSearch" placeholder="达人 / Hashtag / 产品" style="width:170px;"></div>
+          <div class="filter-group" style="margin-left:auto;"><button class="btn sm" id="viewToggle">▤ 表格视图</button></div>
+        </div>
+
+        <div id="videoResults" class="mini-note" style="margin-bottom:10px;"></div>
+        <div class="video-grid" id="videoGrid"></div>
+        <div class="card" id="videoTableWrap" style="display:none;">
+          <table class="data" id="videoTable"></table>
+        </div>
+      </section>
+
+      <!-- ========== PAGE: RADAR ========== -->
+      <section class="page" id="page-radar">
+        <div class="page-head">
+          <div>
+            <div class="page-title">热门关键词 · Hashtag · BGM 趋势雷达</div>
+            <div class="page-desc">美国地区 · 识别上升趋势，优先展示正在起势的新兴词条与音乐</div>
+          </div>
+          <div class="page-head-right"><button class="btn sm" id="addKwBtn">+ 新增关键词</button></div>
+        </div>
+
+        <div class="filter-bar">
+          <div class="filter-group"><span class="filter-label">地区</span><span class="chip active">美国 US</span></div>
+          <div class="filter-sep"></div>
+          <div class="filter-group"><span class="filter-label">时间</span><div id="periodChips"></div></div>
+          <div class="filter-sep"></div>
+          <div class="filter-group"><span class="filter-label">视图</span><div id="trendChips"></div></div>
+          <div class="filter-sep"></div>
+          <div class="filter-group"><span class="filter-label">场景</span><select class="ctl" id="sceneFilter"></select></div>
+          <div class="filter-group" style="margin-left:auto;"><label style="font-size:11.5px;color:var(--muted);display:flex;align-items:center;gap:5px;"><input type="checkbox" id="risingOnly"> 仅看飙升</label></div>
+        </div>
+
+        <div class="card">
+          <div class="tabs" id="radarTabs">
+            <div class="tab active" data-tab="keyword">热门关键词</div>
+            <div class="tab" data-tab="hashtag">Hashtag 监控</div>
+            <div class="tab" data-tab="bgm">BGM 趋势</div>
+          </div>
+          <div class="card-body">
+            <div id="radarPanel"></div>
+          </div>
+        </div>
+
+        <div class="grid-2e" style="margin-top:16px;">
+          <div class="card">
+            <div class="card-head"><div class="card-title">热度趋势对比</div><span class="mini-note" id="trendChartTag" style="margin-left:auto;">7 日 · 演示数据</span></div>
+            <div class="card-body" id="trendChart"></div>
+          </div>
+          <div class="card">
+            <div class="card-head"><div class="card-title">趋势说明</div></div>
+            <div class="card-body">
+              <div class="stage-desc" style="margin-top:0;">趋势数据采用可视化曲线展示。<b>上升</b>以红色标记、<b>下降</b>以绿色标记（沿用中文"涨红跌绿"习惯）。</div>
+              <div class="stage-desc">重点识别 <b>Breakout / 飙升</b> 内容，而非已过气或高度饱和的热门项。</div>
+              <div class="stage-desc" id="trendNote">所有数字均为演示数据，Phase 2 接入真实源后由 adapter 层替换。</div>
+              <div class="demo-note">⚠ 本环境无法直连 TikTok；Phase 2 需在正常网络环境逐字段复测后启用采集。</div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ========== PAGE: BD ========== -->
+      <section class="page" id="page-bd">
+        <div class="page-head">
+          <div>
+            <div class="page-title">达人 BD 沟通知识库</div>
+            <div class="page-desc">面向美国本土达人的中文解释 + 英文话术 · 按阶段 / 类型 / 场景组织</div>
+          </div>
+          <div class="page-head-right"><button class="btn sm primary" onclick="App.go('copilot')">✦ 打开 Copilot</button></div>
+        </div>
+
+        <div class="bd-layout">
+          <div class="bd-nav" id="bdNav">
+            <div class="bd-nav-item active" data-bd="stages">沟通阶段 <span class="cnt">10</span></div>
+            <div class="bd-nav-item" data-bd="address">称呼与表达</div>
+            <div class="bd-nav-item" data-bd="types">达人类型 <span class="cnt">9</span></div>
+            <div class="bd-nav-item" data-bd="nego">谈判话术 <span class="cnt">8</span></div>
+            <div class="bd-nav-item" data-bd="creators" id="bdCreatorsTab" style="display:none;">达人数据 <span class="cnt">0</span></div>
+          </div>
+          <div id="bdPanel"></div>
+        </div>
+      </section>
+
+      <!-- ========== PAGE: COPILOT ========== -->
+      <section class="page" id="page-copilot">
+        <div class="page-head">
+          <div>
+            <div class="page-title">BD Copilot · AI 智能助手</div>
+            <div class="page-desc">中文提问或粘贴达人英文消息 · 意图识别 / 顾虑分析 / 策略 / 多版本英文回复</div>
+          </div>
+        </div>
+
+        <div class="copilot-wrap">
+          <div class="chat-box">
+            <div class="chat-head">
+              <div class="avatar">✦</div>
+              <div><div class="chat-title">BD Copilot</div><div class="chat-sub">独立 AI 配置 · Phase 1 回复为演示</div></div>
+            </div>
+            <div class="chat-msgs" id="chatMsgs"></div>
+            <div class="chat-input">
+              <div class="style-chips" id="styleChips"></div>
+              <div class="chat-input-row">
+                <textarea id="chatInput" placeholder="输入中文问题，或粘贴达人发来的英文消息…"></textarea>
+                <button class="send-btn" id="sendBtn">发送</button>
+              </div>
+              <div class="mini-note">支持连续上下文追问 · 每条话术可一键复制 · 演示回复不代表真实 AI 输出</div>
+            </div>
+          </div>
+
+          <div class="copilot-side">
+            <div class="info-card">
+              <h4>AI 处理流程</h4>
+              <div class="info-step"><span class="n">1</span>识别达人真实意图</div>
+              <div class="info-step"><span class="n">2</span>分析达人顾虑与关注点</div>
+              <div class="info-step"><span class="n">3</span>判断当前沟通阶段</div>
+              <div class="info-step"><span class="n">4</span>给出应对策略</div>
+              <div class="info-step"><span class="n">5</span>生成多版本英文回复 + 中文翻译</div>
+            </div>
+            <div class="info-card">
+              <h4>演示提示词</h4>
+              <div class="mini-note" style="line-height:1.8;">• 达人说只接受付费合作，怎么回？<br>• "Your product looks nice but I only work paid."<br>• 帮我写一封初次建联的英文消息<br>• 达人 3 天没回，怎么礼貌催？</div>
+            </div>
+            <div class="demo-note">⚠ Phase 1 使用预置演示回复验证交互。Phase 2 接入独立 AI 配置后，由真实模型生成，API Key / 额度 / 日志独立管理。</div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ========== PAGE: LAB ========== -->
+      <section class="page" id="page-lab">
+        <div class="page-head">
+          <div>
+            <div class="page-title">AI 脚本实验室</div>
+            <div class="page-desc">输入产品与内容方向 · 生成 Hook / 英文脚本 / 分镜 / Hashtag / BGM / CTA</div>
+          </div>
+        </div>
+
+        <div class="lab-grid">
+          <div class="form-card">
+            <h4 style="margin:0 0 16px;font-size:14px;">脚本参数</h4>
+            <div class="form-field"><label>产品类型</label><input id="labProduct" value="高腰瑜伽裤"></div>
+            <div class="form-field"><label>目标市场</label><select id="labMarket"><option>美国 US</option><option>英国 UK</option></select></div>
+            <div class="form-field"><label>达人类型</label><select id="labCreator"></select></div>
+            <div class="form-field"><label>内容方向</label><select id="labDirection"><option>试穿测评</option><option>健身展示</option><option>穿搭转场</option><option>产品开箱</option><option>Lifestyle Vlog</option></select></div>
+            <div class="form-field"><label>竞品参考</label><select id="labRef"><option>HALARA · 深蹲测试爆款</option><option>YEOREO · 健身展示</option><option>YEOREO Shop · 高腰紧身裤</option><option>SET Active · 生活方式</option></select></div>
+            <div class="form-field"><label>补充要求（可选）</label><textarea id="labExtra" placeholder="例如：强调 squat proof、语气自然、15 秒以内"></textarea></div>
+            <button class="btn primary" id="genBtn" style="width:100%;">✦ 生成脚本（演示）</button>
+            <div class="demo-note" style="margin-top:12px;">⚠ Phase 1 生成结果为演示内容，用于验证输出结构与交互。</div>
+          </div>
+
+          <div class="lab-output" id="labOutput">
+            <div class="out-empty"><div><div class="big">✦</div>填写左侧参数并点击生成<br><span style="font-size:11px;">输出结构：Hook / 英文脚本 / 中文翻译 / 分镜 / Hashtag / BGM / CTA</span></div></div>
+          </div>
+        </div>
+      </section>
+
+    </div>
+  </main>
+</div>
+
+<!-- Drawer -->
+<div class="drawer-mask" id="drawerMask"></div>
+<div class="drawer" id="drawer">
+  <div class="drawer-head"><div class="drawer-title" id="drawerTitle">视频详情</div><button class="drawer-close" id="drawerClose">×</button></div>
+  <div class="drawer-body" id="drawerBody"></div>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<script src="js/data.js"></script>
+<script src="js/live-data.js"></script>
+<script src="js/app.js"></script>
+</body>
+</html>

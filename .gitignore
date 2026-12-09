@@ -1,0 +1,18 @@
+# ===== 本地浏览器 profile / 登录会话（绝不能提交） =====
+.*-profile/
+.reacher-verify-profile/
+.chain-shot-profile/
+.chain-verify-profile/
+.mode-verify-profile/
+
+# ===== 采集器脚本、原始数据、快照与验证产物（静态站点不需要） =====
+collector/
+docs/
+assets/screenshots/
+
+# ===== 临时文件 / 日志 / 依赖 =====
+*.log
+*.tmp
+*.bak
+.DS_Store
+node_modules/
