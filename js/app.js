@@ -452,20 +452,29 @@
     let list = D.bgms.slice();
     if (state.risingOnly || state.trendView === 'rising') list = list.filter(x => x.rising);
     list.sort((a, b) => (b.rising - a.rising) || (b.change_pct - a.change_pct));
-    if (state.scene !== '全部场景') list = list.filter(x => x.scene === state.scene);
-    return `<div class="mini-note" style="margin-bottom:10px;">🎵 <b>Breakout / 飙升优先</b> · 优先展示正在起势的新兴 BGM · ${dataTag()}${isLiveData() ? ' · 音乐关联视频 N/A' : ''}</div>
-      <table class="data"><thead><tr><th>#</th><th>音乐名称</th><th>作者</th><th>使用视频数</th><th>热度变化</th><th>趋势</th><th>适用场景</th><th>推荐</th><th>链接</th></tr></thead><tbody>
+    // 动态列：只展示有真实数据的维度，网页没展示的直接隐藏，不留 N/A
+    const has = (fn) => list.some(fn);
+    const hasTrend = has(m => Array.isArray(m.trend_series) && m.trend_series.length);
+    const hasScene = has(m => m.scene && m.scene !== 'N/A');
+    const hasRec = has(m => m.recommend_level && m.recommend_level !== 'N/A');
+    const hasListen = has(m => !!m.music_url);
+    const colCount = 5 + [hasTrend, hasScene, hasRec, hasListen].filter(Boolean).length;
+    return `<div class="mini-note" style="margin-bottom:10px;">🎵 <b>Breakout / 飙升优先</b> · 优先展示正在起势的新兴 BGM · ${dataTag()}${isLiveData() ? ' · 网页未展示的维度已隐藏' : ''}</div>
+      <table class="data"><thead><tr><th>#</th><th>音乐名称</th><th>作者</th><th>使用视频数</th><th>热度变化</th>
+        ${hasTrend ? '<th>趋势</th>' : ''}${hasScene ? '<th>适用场景</th>' : ''}${hasRec ? '<th>推荐</th>' : ''}${hasListen ? '<th>试听</th>' : ''}
+      </tr></thead><tbody>
       ${list.length ? list.map((m, i) => `<tr><td class="rank ${i < 3 ? 'top' : ''}">${i + 1}</td>
         <td><b>${esc(m.name)}</b> ${m.rising ? '<span class="tag" style="background:var(--up-soft);color:var(--up);">飙升</span>' : ''}</td>
         <td>${esc(m.author)}</td><td>${fmt(m.video_count)}</td>
         <td>${changeCell(m.change_pct, m.change_status)}</td>
-        <td>${sparkline(m.trend_series, m.change_pct >= 0)}</td>
-        <td>${m.scene}</td>
-        <td><span class="tag ${m.recommend_level === 'S' ? '' : 'cyan'}">${m.recommend_level} 级</span>${m.commercial ? '<div class="mini-note">可商用</div>' : ''}</td>
-        <td>${m.music_url ? `<a href="${m.music_url}" target="_blank" class="btn sm">↗</a>` : '<span class="mini-note">N/A</span>'}</td></tr>`).join('')
-        : '<tr><td colspan="9" style="text-align:center;padding:24px;">暂无真实数据</td></tr>'}
+        ${hasTrend ? `<td>${sparkline(m.trend_series || [], m.change_pct >= 0)}</td>` : ''}
+        ${hasScene ? `<td>${m.scene && m.scene !== 'N/A' ? esc(m.scene) : '—'}</td>` : ''}
+        ${hasRec ? `<td>${m.recommend_level && m.recommend_level !== 'N/A' ? `<span class="tag ${m.recommend_level === 'S' ? '' : 'cyan'}">${esc(m.recommend_level)} 级</span>` : '—'}</td>` : ''}
+        ${hasListen ? `<td>${m.music_url ? `<a href="${esc(m.music_url)}" target="_blank" rel="noopener" class="btn sm">▶ 去听</a>` : '—'}</td>` : ''}
+      </tr>`).join('')
+        : `<tr><td colspan="${colCount}" style="text-align:center;padding:24px;">暂无真实数据</td></tr>`}
       </tbody></table>
-      <div class="stage-tips" style="margin-top:12px;">商用提示：商业账号仅可使用已授权音乐。Phase 2 接入真实源时需核对 Creative Center 的"可商用音乐"筛选。</div>`;
+      ${hasListen ? '' : '<div class="stage-tips" style="margin-top:12px;">试听链接：当前数据源网页未提供音乐原声/跳转链接，故不显示「去听」按钮（不虚构链接）。</div>'}`;
   }
 
   function trendChart() {
@@ -560,6 +569,27 @@
             <div class="stage-en"><span class="lbl">ENGLISH 话术</span><button class="copy-btn" data-nego="${n.id}">复制</button>${esc(n.en)}</div>
             <div class="stage-tips">💡 ${n.strategy}</div></div></div>`).join('');
       $$('[data-nego]').forEach(b => b.onclick = () => copyText(D.negotiations.find(n => n.id === b.dataset.nego).en));
+    } else if (state.bdTab === 'culture') {
+      const mc = D.marketCultures || {};
+      p.innerHTML = `<div class="mini-note" style="margin-bottom:12px;">市场文化差异：建联礼仪 / 节日习惯 / 作息偏好 · 内容型知识库（非采集数据）</div>` +
+        Object.keys(mc).map(k => {
+          const c = mc[k];
+          return `<div class="ct-card"><div class="ct-head"><span class="ct-name">${esc(c.label)}</span></div>
+            <div class="ct-row"><span class="k">问候礼仪</span><span class="v">${esc(c.greeting)}</span></div>
+            <div class="ct-row"><span class="k">节日习惯</span><span class="v">${(c.holidays || []).map(esc).join(' · ')}</span></div>
+            <div class="ct-row"><span class="k">作息偏好</span><span class="v">${esc(c.schedule)}</span></div>
+            <div class="ct-row"><span class="k">沟通风格</span><span class="v">${esc(c.styleNote)}</span></div></div>`;
+        }).join('') +
+        `<div class="stage-tips" style="margin-top:12px;">以上为跨文化商务沟通通用惯例，作为沟通参考；具体到个人请以对方偏好为准。</div>`;
+    } else if (state.bdTab === 'spanish') {
+      const st = D.spanishTemplates || [];
+      p.innerHTML = `<div class="mini-note" style="margin-bottom:12px;">西语 BD 话术模板（问候 / 破冰 / 报价 / 催稿 / 长期 / 节日）· 内容型知识库，可一键复制</div>` +
+        st.map(t => `<div class="stage-item open" style="margin-bottom:10px;">
+          <div class="stage-head" style="cursor:default;"><span class="stage-name">${esc(t.scene)} · ${esc(t.zh)}</span></div>
+          <div class="stage-body" style="display:block;padding-top:12px;">
+            <div class="stage-en"><span class="lbl">ESPAÑOL 话术</span><button class="copy-btn" data-spanish="${t.id}">复制</button>${esc(t.es)}</div>
+            <div class="stage-tips">💡 ${esc(t.tip)}</div></div></div>`).join('');
+      $$('[data-spanish]').forEach(b => b.onclick = () => copyText(D.spanishTemplates.find(t => t.id === b.dataset.spanish).es));
     }
     if (state.bdTab === 'creators') {
       const cs = MODE === 'demo' ? [] : ((window.LIVE_DATA && window.LIVE_DATA.creators) || []);

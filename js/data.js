@@ -299,6 +299,35 @@
 
   const copilotStyles = ['美国本土自然口语', '亲切友好', '专业商务', '高情商谈判', '简短直接'];
 
+  /* ---------- 拉美 / 西语市场 BD 知识库（2026-12-10 新增）----------
+   * 内容型数据（非采集），面向墨西哥/西班牙裔美国/拉美达人。
+   * 礼仪、节日、作息与西语话术模板，均来自通用跨文化商务沟通惯例，标注为知识库建议。 */
+  const marketCultures = {
+    '美国': {
+      label: '🇺🇸 美国 / 英语市场',
+      greeting: 'Hi {FirstName}, 用名字直呼最安全；避免 girl/babe/love 等亲昵称呼。',
+      holidays: ['Black Friday', 'Christmas', ' Thanksgiving', 'New Year'],
+      schedule: '工作日 9:00–17:00 美东/太平洋时区分段跟进；周一上午与周五下午回复率偏低。',
+      styleNote: '直接、结果导向，重视效率与明确权益。'
+    },
+    '拉美/西语': {
+      label: '🌎 拉美 / 西语市场',
+      greeting: '西语区更重视寒暄与关系建立：先用 "Hola {Nombre}, ¿cómo estás?" 问候，再进入正题；称呼用名字或 "tú"，正式场合用 "usted"。',
+      holidays: ['Día de Reyes（1/6 主显节）', 'Carnaval（狂欢节，2–3 月）', 'Semana Santa（圣周，3–4 月）', 'Día de los Muertos（11/2 亡灵节）', 'Navidad（圣诞）'],
+      schedule: '午休（siesta）文化：中午 12:00–15:00 常不回复；晚间 19:00–22:00 活跃度较高。周末家庭优先，尽量工作日联系。',
+      styleNote: '关系先行、语气温暖；先建立信任再谈条件，避免过度催促显得失礼。'
+    }
+  };
+  // 西语 BD 话术模板（问候/破冰/报价/催稿/长期合作）
+  const spanishTemplates = [
+    { id: 'es1', scene: '问候破冰', zh: '初次问候', es: '¡Hola {Nombre}! Vi tu último video y me encantó — especialmente {detalle}. Soy parte de {marca}, una marca de ropa deportiva de EE. UU. ¿Te gustaría que te enviara una muestra gratis?', tip: '先真诚夸具体内容，再提寄样；用 tú 拉近距离。' },
+    { id: 'es2', scene: '建立关系', zh: '暖场寒暄', es: 'Espero que estés muy bien 😊 Antes de hablar de colaboración, quería decirte que admiro mucho tu contenido. ¡Gracias por compartirlo!', tip: '西语区重视关系，先寒暄再谈合作，不要一上来就报价。' },
+    { id: 'es3', scene: '报价沟通', zh: '付费合作报价', es: 'Entiendo perfectamente. Nos encantaría hacer una colaboración pagada — ¿podrías compartir tu tarifa y qué incluye? Podemos empezar con un video y ver cómo va.', tip: '先肯定（Entiendo perfectamente），再问报价结构，避免直接压价。' },
+    { id: 'es4', scene: '催稿跟进', zh: '礼貌催视频', es: '¡Hola {Nombre}! Espero que el producto te esté gustando 😊 Solo quería preguntar por el video — ¿hay algo que necesites de mi parte? Sin presión, avísame si necesitas más tiempo.', tip: '先关心体验、再问进度，明确「Sin presión（无压力）」降低抵触。' },
+    { id: 'es5', scene: '长期合作', zh: '月度合作', es: 'Tu video conectó muchísimo con nuestra audiencia. Nos gustaría que esto sea algo continuo — ¿te interesaría una colaboración mensual con una tarifa especial para ti?', tip: '用数据反馈肯定对方，再提长期框架与专属报价。' },
+    { id: 'es6', scene: '节日问候', zh: '拉美节日触达', es: '¡Feliz Día de Reyes! Espero que tengas unos días maravillosos con tu familia. No necesitas responder — solo quería agradecerte por ser parte de nuestra comunidad.', tip: '按拉美节日（主显节/亡灵节等）轻触达，明确「不用回复」保持好感。' }
+  ];
+
   /* ---------- AI 今日机会推荐（演示） ---------- */
   const opportunities = [
     { id: 'o1', tag: '关键词机会', title: 'Pilates Outfit 周增 34%', desc: '普拉提场景内容处于上升期，建议做一条"晨间普拉提穿搭"视频切入。', action: '生成脚本' },
@@ -322,6 +351,7 @@
   global.DEMO_DATA = {
     DEMO, META, SCHEMA, brands, contentTypes, videos, keywords, hashtags, bgms, scenes,
     bdStages, addressing, addressingWarning, creatorTypes, negotiations, copilotStyles,
+    marketCultures, spanishTemplates,
     opportunities, alerts, moduleStatus
   };
 })(window);
