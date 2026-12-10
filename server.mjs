@@ -31,6 +31,7 @@ const SUPABASE_URL = normalizeSupabaseUrl(process.env.SUPABASE_URL || '');
 const SUPABASE_ANON_KEY = process.env.SUPABASE_ANON_KEY || '';
 const CACHE_MS = 60_000;
 let cache = { at: 0, payload: null, source: null };
+let lastSupabaseError = null;
 
 const MIME = {
   '.html': 'text/html; charset=utf-8',
@@ -89,7 +90,10 @@ function readLocalPayload() {
 /* 只读 Supabase：取最新一条 workbench_snapshots.payload。
  * 任何异常（未配置 / 超时 / 表不存在 / RLS 拒绝 / 数据无效）都回退本地快照。 */
 async function fetchSupabasePayload() {
-  if (!SUPABASE_URL || !SUPABASE_ANON_KEY) return null;
+  if (!SUPABASE_URL || !SUPABASE_ANON_KEY) {
+    lastSupabaseError = 'not_configured';
+    return null;
+  }
   const url = SUPABASE_URL + '/rest/v1/workbench_snapshots?select=payload&order=collected_at.desc&limit=1';
   const controller = new AbortController();
   const timer = setTimeout(() => controller.abort(), 8000);
@@ -101,19 +105,28 @@ async function fetchSupabasePayload() {
       },
       signal: controller.signal
     });
-    if (!r.ok) return null;
+    if (!r.ok) {
+      lastSupabaseError = 'http_' + r.status;
+      return null;
+    }
     const rows = await r.json();
     const payload = rows && rows[0] && rows[0].payload;
-    return isValidPayload(payload) ? payload : null;
+    if (!isValidPayload(payload)) {
+      lastSupabaseError = 'invalid_payload';
+      return null;
+    }
+    lastSupabaseError = null;
+    return payload;
   } catch (_) {
+    lastSupabaseError = controller.signal.aborted ? 'timeout' : 'request_failed';
     return null;
   } finally {
     clearTimeout(timer);
   }
 }
 
-async function getLiveData() {
-  if (cache.payload && Date.now() - cache.at < CACHE_MS) return cache;
+async function getLiveData(force = false) {
+  if (!force && cache.payload && Date.now() - cache.at < CACHE_MS) return cache;
   const remote = await fetchSupabasePayload();
   if (remote) {
     cache = { at: Date.now(), payload: remote, source: 'supabase' };
@@ -132,11 +145,16 @@ const server = http.createServer(async (req, res) => {
   }
 
   if (pathname === '/api/health') {
+    /* 主动刷新一次，避免 health 只反映旧缓存、掩盖当前真实读取状态。 */
+    const result = await getLiveData(true);
     return sendJson(res, 200, {
       ok: true,
       service: 'tiktok-intel-workbench',
       mode: 'public-readonly',
-      data_source: cache.source || (SUPABASE_URL && SUPABASE_ANON_KEY ? 'supabase' : 'local-snapshot'),
+      data_source: result.source,
+      supabase_configured: !!(SUPABASE_URL && SUPABASE_ANON_KEY),
+      /* 只返回错误类型，不返回任何 URL / Key / 请求细节，避免泄露凭证。 */
+      supabase_error: lastSupabaseError,
       time: new Date().toISOString()
     });
   }
