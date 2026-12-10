@@ -293,6 +293,20 @@
 
 <script src="js/data.js"></script>
 <script src="js/live-data.js"></script>
+<script>
+/* 同域名只读 API 探针：file:// 静态预览跳过；Web 服务下记录到 window.__API_HEALTH__。
+ * 仅用于确认前后端连通，不改变页面布局，也不覆盖 REAL 数据。 */
+(function () {
+  window.__API_HEALTH__ = { ok: false, mode: 'static' };
+  if (location.protocol === 'file:') { document.documentElement.dataset.api = 'static'; return; }
+  fetch('/api/health').then(function (r) { return r.json(); }).then(function (d) {
+    window.__API_HEALTH__ = d;
+    document.documentElement.dataset.api = d && d.ok ? 'ok' : 'error';
+  }).catch(function () {
+    document.documentElement.dataset.api = 'unavailable';
+  });
+})();
+</script>
 <script src="js/app.js"></script>
 </body>
 </html>

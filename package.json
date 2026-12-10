@@ -1,0 +1,13 @@
+{
+  "name": "tiktok-intel-workbench",
+  "version": "1.0.0",
+  "private": true,
+  "description": "TikTok 达人营销情报工作台 - 公网只读 Web 服务",
+  "scripts": {
+    "start": "node server.mjs",
+    "dev": "node server.mjs"
+  },
+  "engines": {
+    "node": ">=18"
+  }
+}
