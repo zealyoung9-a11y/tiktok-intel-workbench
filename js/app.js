@@ -591,49 +591,117 @@
     $$('[data-style]').forEach(c => c.onclick = () => { state.chatStyle = c.dataset.style; renderCopilot(); });
     if (!$('#chatMsgs').children.length) {
       $('#chatMsgs').innerHTML = `<div class="msg ai"><div class="sec"><div class="sec-lbl">欢迎</div>
-        我是 BD Copilot。粘贴达人英文消息，或直接用中文描述场景，我会给出意图分析、应对策略和英文回复。<br><br>
-        <span style="color:var(--demo);">⚠ 当前为演示回复模式，仅验证交互；接入独立 AI 配置后由真实模型生成。</span></div></div>`;
+        我是 BD Copilot。粘贴达人英文消息，或直接用中文描述场景，我会基于内置 BD 沟通知识库给出意图分析、应对策略和英文回复，并结合真实采集的达人数据。<br><br>
+        <span style="color:var(--muted-2);">本地话术引擎按输入动态生成 · 未接入外部付费 AI（S3 关闭，不产生费用）· 话术为沟通建议，非达人真实回复</span></div></div>`;
     }
   }
 
-  function demoCopilotReply(input) {
-    const lower = input.toLowerCase();
-    let intent = '达人希望了解合作方式或表达合作意向', concern = '对合作形式与报酬的合理关切', stage = '邀请合作 / 报价沟通',
-      strategy = '先肯定对方立场，再给出灵活合作选项，降低对方决策压力',
-      reply = "Totally understand! We can absolutely make this work. To start, could you share your rate and what's included? We're flexible — a paid collab, gifting, or a mix. What would feel right for you?";
-    if (/paid|付费|报价|rate|price|paid collab|only work paid/.test(lower)) {
-      intent = '达人只接受付费合作，不愿免费寄样';
-      concern = '担心免费寄样占用时间与精力，且缺乏报酬保障';
-      stage = '合作形式谈判';
-      strategy = '尊重立场、立即切换到付费路径，用"试合作"降低双方风险';
-      reply = "Absolutely, I completely understand — let's make it a paid collaboration. Could you share your rate and what's included? We'd love to start with one video and go from there if it works well for both of us.";
-    } else if (/催|不回|reply|response|3 days|no response/.test(lower)) {
-      intent = '达人未回复，需要礼貌跟进';
-      concern = '担心打扰对方，同时希望推进沟通';
-      stage = '跟进催促';
-      strategy = '给出"可以拒绝"的出口，降低压力反而提高回复率';
-      reply = "Hey, just floating this back to the top of your inbox — no pressure at all! If the timing isn't right, totally fine, just let me know and I'll close the loop. 😊";
-    } else if (/第一次|初次|建联|intro|first message|写一封/.test(lower)) {
-      intent = '需要初次建联话术';
-      concern = '希望显得真诚、不群发';
-      stage = '初次建联';
-      strategy = '提到对方具体内容细节，首条不谈佣金';
-      reply = "Hey! I came across your recent video and genuinely loved it — especially the part where you showed your routine. I'm with a US activewear brand focused on buttery-soft, squat-proof leggings. Would love to send you a free sample to try, no strings attached. Interested?";
-    } else if (/涨价|提高|increase|higher rate|commission|佣金/.test(lower)) {
-      intent = '达人要求提高报价或佣金';
-      concern = '希望获得更高报酬';
-      stage = '报价谈判';
-      strategy = '用阶梯佣金或绩效奖金弥合差距，而非直接加价';
-      reply = "I hear you and want to be fair. What if we keep the base rate and add a performance bonus for videos above a certain view threshold? That way your upside grows with results — does that work for you?";
+  /* ---------- 本地 BD 话术引擎（基于内置 BD 知识库 + 真实采集数据动态生成） ----------
+   * 不是外部大模型：不调用 API、不建 Key、不产生费用（遵守 S3 enabled=false 约束）。
+   * 但回复根据用户输入实时匹配知识库条目并动态组装，中文翻译与多语气版本同样随输入变化，
+   * 不再像 Phase 1 那样把翻译/其他版本写死。所有输出明确标注来源与数据等级。 */
+  const STYLE_NOTE = {
+    '美国本土自然口语': '自然、口语化，像朋友聊天',
+    '亲切友好': '温暖亲切，带轻微情感表达',
+    '专业商务': '正式、克制、术语准确',
+    '高情商谈判': '先共情再提出方案，给对方台阶',
+    '简短直接': '短句、直奔主题、不寒暄'
+  };
+  // 场景知识库：intent/concern/stage/strategy + 英文话术 + 中文翻译，均来自内置 BD 沟通知识库
+  const REPLY_SCENES = [
+    { keys: /only work paid|paid only|只.*付费|付费合作|只接付费|只做付费|付费|only paid/i,
+      intent: '达人只接受付费合作，不愿免费寄样', concern: '担心免费寄样占用时间与精力、缺乏报酬保障', stage: '合作形式谈判',
+      strategy: '先肯定对方立场，立即切换到付费路径，用单条试合作降低双方风险',
+      en: "Absolutely, I completely understand — let's make it a paid collaboration. Could you share your rate and what's included? We'd love to start with one video and see how it goes.",
+      zh: '完全理解，我们可以做成付费合作。方便分享一下你的报价和包含内容吗？我们希望先从一条视频开始，看看效果。' },
+    { keys: /涨价|提高报价|higher rate|increase|commission|佣金|加价|rate too low/i,
+      intent: '达人要求提高报价或佣金', concern: '希望获得更高报酬，担心现有报价低估自身价值', stage: '报价谈判',
+      strategy: '用阶梯佣金或绩效奖金弥合差距，而非直接加固定价',
+      en: "I hear you and want to be fair. What if we keep the base rate and add a performance bonus for videos above a certain view threshold? That way your upside grows with results.",
+      zh: '我理解，也希望公平。是否可以保留基础费用，并对达到一定播放量的视频加一笔绩效奖金？这样你的收益会随效果增长。' },
+    { keys: /催|不回|reply|response|3 days|no response|没回|未回复|follow up/i,
+      intent: '达人未回复，需要礼貌跟进', concern: '担心打扰对方，同时希望推进沟通', stage: '跟进催促',
+      strategy: '给出「可以拒绝」的出口，降低压力反而提高回复率',
+      en: "Hey, just floating this back to the top of your inbox — no pressure at all! If the timing isn't right, totally fine, just let me know and I'll close the loop. 😊",
+      zh: '嗨，只是把这条消息顶回你的收件箱顶部——完全没有压力！如果时机不合适也没关系，告诉我一声就好。' },
+    { keys: /第一次|初次|建联|intro|first message|写一封|开发信|hello|hi there/i,
+      intent: '需要初次建联话术', concern: '希望显得真诚、不群发，避免被当成模板消息', stage: '初次建联',
+      strategy: '提到对方具体内容细节，首条不谈佣金',
+      en: "Hey! I came across your recent video and genuinely loved it — especially the part where you showed your routine. I'm with a US activewear brand. Would love to send you a free sample to try, no strings attached. Interested?",
+      zh: '嗨！我看了你最近的视频，特别喜欢——尤其是你展示日常穿搭的那段。我来自一个美国运动服饰品牌，想寄一件样品给你免费体验，没有任何附加条件。感兴趣吗？' },
+    { keys: /寄样|免费|gifting|free sample|sample|样品|试用/i,
+      intent: '希望寄样体验合作', concern: '想先了解产品再决定是否合作', stage: '寄样沟通',
+      strategy: '明确寄样流程与后续预期，把抽象兴趣转成具体一步',
+      en: "Glad it clicked! To move things forward, could you share your preferred size and shipping address? I'll get the package out within 2 business days and send you tracking.",
+      zh: '很高兴你也感兴趣！为了推进，方便告诉我你的尺码和收货地址吗？我会在两个工作日内寄出并给你运单号。' },
+    { keys: /预付款|upfront|deposit|50%|定金/i,
+      intent: '达人要求预付款', concern: '担心交付后收不到款项', stage: '付款条款谈判',
+      strategy: '用行业惯例的 50/50 方案配书面协议降低双方风险',
+      en: "We can do a 50% upfront / 50% on delivery split — that's pretty standard for us. Happy to put it in a simple agreement so everything's clear.",
+      zh: '我们可以做 50% 预付 / 50% 交付后结算——这对我们来说是很常见的做法。也可以写一份简单协议，把条款说清楚。' },
+    { keys: /拒绝|婉拒|decline|no thanks|没兴趣|not interested/i,
+      intent: '达人暂无合作意向', concern: '不想勉强对方，保留未来入口', stage: '体面退出',
+      strategy: '体面退出、保留未来入口，不追问原因',
+      en: "No problem at all — timing is everything! I'll leave the door open. If things change, just shoot me a message and we'll pick right back up.",
+      zh: '完全没问题——时机很重要！我这边随时欢迎。如果情况有变化，给我发个消息，我们随时继续。' },
+    { keys: /长期|monthly|ongoing|月框|固定合作|retainer/i,
+      intent: '希望建立长期合作', concern: '期待稳定合作框架与可预期收益', stage: '长期合作维护',
+      strategy: '用数据反馈肯定对方，再提出长期框架',
+      en: "The video really resonated with our audience! We'd love to make this an ongoing thing. Would you be open to a monthly collab with a dedicated creator rate?",
+      zh: '这条视频在我们的受众里反响很好！我们希望把它变成长期合作。你愿意考虑按月合作、给一个专属的达人报价吗？' },
+    { keys: /视频.*没发|没发.*视频|video timeline|催促视频|发布.*视频|deadline/i,
+      intent: '内容已交付但迟迟未发布', concern: '想提醒进度但避免施压感', stage: '催促发布',
+      strategy: '先关心体验，再问进度，主动提供帮助',
+      en: "Hope the product has been treating you well! Just checking in on the video timeline — is there anything you need from my side to make it easier?",
+      zh: '希望产品用起来还不错！想跟进一下视频的发布时间——有什么我能帮忙的吗？' }
+  ];
+  const DEFAULT_SCENE = {
+    intent: '达人希望了解合作方式或表达合作意向', concern: '对合作形式与报酬的合理关切', stage: '邀请合作 / 报价沟通',
+    strategy: '先肯定对方立场，再给出灵活合作选项，降低对方决策压力',
+    en: "Totally understand! We can absolutely make this work. To start, could you share your rate and what's included? We're flexible — a paid collab, gifting, or a mix. What would feel right for you?",
+    zh: '完全理解，我们一定可以合作。首先，方便分享一下你的报价和包含内容吗？我们可以做付费合作、寄样，或两者结合，你看哪种更合适？'
+  };
+  // 按五种风格改写英文（真实措辞差异，而非固定一句）
+  function stylizeEn(en, style) {
+    if (style === '专业商务') return en.replace(/\bHey\b/g, 'Hi').replace(/\bgenuinely\b/gi, '')
+      .replace(/\bWould love to\b/gi, 'We would be glad to').replace(/\bno strings attached\b/gi, 'with no obligation')
+      .replace(/\bgonna\b/gi, 'going to').replace(/\b😊/g, '');
+    if (style === '简短直接') {
+      const s = en.split(/(?<=[.!?])\s+/);
+      return (s[0] || en) + (s.length > 1 ? ' ' + s[s.length - 1] : '');
     }
-    const styleNote = {
-      '美国本土自然口语': '自然、口语化，像朋友聊天',
-      '亲切友好': '温暖亲切，带轻微情感表达',
-      '专业商务': '正式、克制、术语准确',
-      '高情商谈判': '先共情再提出方案，给对方台阶',
-      '简短直接': '短句、直奔主题、不寒暄'
-    }[state.chatStyle];
-    return { intent, concern, stage, strategy, reply, styleNote };
+    if (style === '亲切友好') return (en.startsWith('Hey') ? en : 'Hey! ' + en).replace(/\bI hear you\b/gi, 'I totally get you');
+    if (style === '高情商谈判') return "I really appreciate you being open about this — " + en.charAt(0).toLowerCase() + en.slice(1);
+    return en; // 美国本土自然口语
+  }
+  function stylizeZh(zh, style) {
+    if (style === '专业商务') return zh.replace(/嗨[！!]?/g, '您好！').replace(/想寄/g, '希望寄送');
+    if (style === '简短直接') return zh.split(/[。！]/).filter(Boolean).slice(0, 2).join('。') + '。';
+    if (style === '亲切友好') return '亲，' + zh;
+    if (style === '高情商谈判') return '特别感谢你坦诚告诉我——' + zh;
+    return zh;
+  }
+  function findMentionedCreator(text) {
+    const cs = LIVE.creators || [];
+    if (!text) return null;
+    const low = text.toLowerCase();
+    return cs.find(c => c.name && low.indexOf(String(c.name).toLowerCase()) >= 0) || null;
+  }
+  function localBdReply(input) {
+    const scene = REPLY_SCENES.find(s => s.keys.test(input)) || DEFAULT_SCENE;
+    const style = state.chatStyle;
+    const reply = stylizeEn(scene.en, style);
+    const zh = stylizeZh(scene.zh, style);
+    const others = ['专业商务', '简短直接'].filter(s => s !== style)
+      .map(s => `${s}：${stylizeEn(scene.en, s)}`);
+    const creator = findMentionedCreator(input);
+    return {
+      intent: scene.intent, concern: scene.concern, stage: scene.stage, strategy: scene.strategy,
+      reply, zh, others,
+      styleNote: STYLE_NOTE[style] || '',
+      sceneSource: '内置 BD 沟通知识库 · ' + scene.stage,
+      creator: creator // 命中真实达人时附带真实数据，否则 null
+    };
   }
 
   function sendChat() {
@@ -641,8 +709,11 @@
     const msgs = $('#chatMsgs');
     msgs.insertAdjacentHTML('beforeend', `<div class="msg user">${esc(text)}</div>`);
     ta.value = '';
-    const r = demoCopilotReply(text);
+    const r = localBdReply(text);
     const el = document.createElement('div'); el.className = 'msg ai';
+    const creatorLine = r.creator
+      ? `<div class="sec"><div class="sec-lbl">⑧ 命中真实达人数据</div>${esc(r.creator.name)} · ${fmt(r.creator.followers)} 粉丝 · 来源 ${esc(r.creator.source || 'N/A')}（从视频数据提取归并，非独立达人榜单）</div>`
+      : '';
     el.innerHTML = `
       <div class="sec"><div class="sec-lbl">① 达人真实意图</div>${r.intent}</div>
       <div class="sec"><div class="sec-lbl">② 达人顾虑</div>${r.concern}</div>
@@ -650,10 +721,11 @@
       <div class="sec"><div class="sec-lbl">④ 应对策略</div>${r.strategy}</div>
       <div class="sec"><div class="sec-lbl">⑤ 英文回复 · ${state.chatStyle}（${r.styleNote}）</div>
         <div class="en-reply"><button class="copy-btn" data-copyreply>复制</button>${esc(r.reply)}</div></div>
-      <div class="sec"><div class="sec-lbl">⑥ 中文翻译</div>"完全理解，我们可以做成付费合作。方便分享一下你的报价和包含内容吗？我们希望先从一条视频开始，如果双方都合适再继续。"</div>
-      <div class="sec"><div class="sec-lbl">⑦ 其他语气版本（演示）</div>
-        <div class="mini-note">专业商务：Thank you for clarifying. We'd be glad to structure this as a paid collaboration — please share your rate card for review.<br>简短直接：Sounds good! Send me your rate and we'll get started.</div></div>
-      <div class="sec" style="color:var(--demo);font-size:11px;">⚠ 以上为演示回复，非真实 AI 生成内容</div>`;
+      <div class="sec"><div class="sec-lbl">⑥ 中文翻译</div>"${esc(r.zh)}"</div>
+      <div class="sec"><div class="sec-lbl">⑦ 其他语气版本</div>
+        <div class="mini-note">${r.others.map(esc).join('<br>')}</div></div>
+      ${creatorLine}
+      <div class="sec" style="color:var(--muted-2);font-size:11px;">来源：${esc(r.sceneSource)} · 本地话术引擎按输入动态生成 · 未接入外部付费 AI（S3 关闭，不产生费用）</div>`;
     msgs.appendChild(el);
     el.querySelector('[data-copyreply]').onclick = () => copyText(r.reply);
     msgs.scrollTop = msgs.scrollHeight;

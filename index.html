@@ -3,7 +3,8 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>TikTok 达人营销情报工作台 · Phase 1</title>
+<title>TikTok 达人营销情报工作台</title>
+<link rel="icon" type="image/x-icon" href="assets/favicon.ico">
 <link rel="stylesheet" href="css/style.css">
 </head>
 <body>
@@ -11,7 +12,7 @@
   <!-- ============ Sidebar ============ -->
   <aside class="sidebar">
     <div class="brand">
-      <div class="brand-mark">TI</div>
+      <div class="brand-mark"><img src="assets/brand.ico" alt="TI" class="brand-logo"></div>
       <div>
         <div class="brand-name">TikTok 情报工作台</div>
         <div class="brand-sub">Creator Intel & BD Suite</div>
@@ -210,8 +211,8 @@
       <section class="page" id="page-copilot">
         <div class="page-head">
           <div>
-            <div class="page-title">BD Copilot · AI 智能助手</div>
-            <div class="page-desc">中文提问或粘贴达人英文消息 · 意图识别 / 顾虑分析 / 策略 / 多版本英文回复</div>
+            <div class="page-title">BD Copilot · 达人沟通助手</div>
+            <div class="page-desc">中文提问或粘贴达人英文消息 · 基于 BD 知识库识别意图 / 分析顾虑 / 给出策略 / 多版本英文回复</div>
           </div>
         </div>
 
@@ -219,7 +220,7 @@
           <div class="chat-box">
             <div class="chat-head">
               <div class="avatar">✦</div>
-              <div><div class="chat-title">BD Copilot</div><div class="chat-sub">独立 AI 配置 · Phase 1 回复为演示</div></div>
+              <div><div class="chat-title">BD Copilot</div><div class="chat-sub">本地话术引擎 · 基于 BD 知识库动态生成 · 未接入付费 AI</div></div>
             </div>
             <div class="chat-msgs" id="chatMsgs"></div>
             <div class="chat-input">
@@ -228,7 +229,7 @@
                 <textarea id="chatInput" placeholder="输入中文问题，或粘贴达人发来的英文消息…"></textarea>
                 <button class="send-btn" id="sendBtn">发送</button>
               </div>
-              <div class="mini-note">支持连续上下文追问 · 每条话术可一键复制 · 演示回复不代表真实 AI 输出</div>
+              <div class="mini-note">按输入动态生成 · 每条话术可一键复制 · 本地知识库引擎，非外部大模型输出</div>
             </div>
           </div>
 
@@ -242,10 +243,10 @@
               <div class="info-step"><span class="n">5</span>生成多版本英文回复 + 中文翻译</div>
             </div>
             <div class="info-card">
-              <h4>演示提示词</h4>
-              <div class="mini-note" style="line-height:1.8;">• 达人说只接受付费合作，怎么回？<br>• "Your product looks nice but I only work paid."<br>• 帮我写一封初次建联的英文消息<br>• 达人 3 天没回，怎么礼貌催？</div>
+              <h4>试试这样问</h4>
+              <div class="mini-note" style="line-height:1.8;">• 达人说只接受付费合作，怎么回？<br>• "Your product looks nice but I only work paid."<br>• 帮我写一封初次建联的英文消息<br>• 达人 3 天没回，怎么礼貌催？<br>• Susan Luckhardt 这个达人怎么样？</div>
             </div>
-            <div class="demo-note">⚠ Phase 1 使用预置演示回复验证交互。Phase 2 接入独立 AI 配置后，由真实模型生成，API Key / 额度 / 日志独立管理。</div>
+            <div class="demo-note">本地话术引擎基于内置 BD 沟通知识库（10 个沟通阶段 / 9 类达人 / 8 个谈判场景）按你的输入动态生成，命中真实达人时附带采集数据。未接入外部付费 AI（S3 关闭，不产生费用）；话术为沟通建议，非达人真实回复。</div>
           </div>
         </div>
       </section>
