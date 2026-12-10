@@ -63,7 +63,8 @@
   }
 
   // 横幅与达人入口仅替换文案/可见性，不改 DOM 结构
-  document.addEventListener('DOMContentLoaded', () => {
+  // 兼容：app.js 由数据引导脚本动态注入时，DOMContentLoaded 可能已触发
+  function applyChromeCopy() {
     const b = document.querySelector('.demo-banner div');
     if (MODE === 'real' && b) {
       b.innerHTML = '<b>真实网页只读数据（REAL）</b> — 当前展示 Reacher / EchoTik 已登录网页采集数据' +
@@ -89,7 +90,9 @@
       set('trendChartTag', '7 日 · 暂无真实数据');
       set('trendNote', '本阶段关键词趋势无真实数据源，REAL 模式不展示 DEMO 数值（显式演示请打开 ?data=demo）。');
     }
-  }, { once: true });
+  }
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', applyChromeCopy, { once: true });
+  else applyChromeCopy();
 
   const isLiveData = () => MODE === 'real';
   const isDemoData = () => MODE === 'demo';
@@ -707,5 +710,7 @@
     console.log('[data-mode] mode=' + MODE + ' · real=' + USE_LIVE + ' · demo=' + isDemoData() + ' · lastSuccess=' + fmtTime(lastSuccess));
   }
 
-  document.addEventListener('DOMContentLoaded', init);
+  // 兼容：app.js 由数据引导脚本动态注入时，DOMContentLoaded 可能已触发
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init);
+  else init();
 })();

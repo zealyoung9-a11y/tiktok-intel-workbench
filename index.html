@@ -307,6 +307,58 @@
   });
 })();
 </script>
-<script src="js/app.js"></script>
+<script>
+/* 数据引导（2026-12-10）：页面启动时优先读取同域名 /api/data 的云端最新 REAL 快照；
+ * 成功则覆盖 js/live-data.js 提供的静态回退数据；超时 / 失败 / 数据无效则保留静态回退，
+ * 保证页面永远不白屏。只设置 window.LIVE_DATA，不触碰 app.js 的任何渲染与模式隔离逻辑。
+ * 结果写入 <html data-data-bootstrap="..."> 便于验证，不产生任何可见 UI 变化。 */
+(function () {
+  function loadApp() {
+    var s = document.createElement('script');
+    s.src = 'js/app.js';
+    document.body.appendChild(s);
+  }
+  function start(reason) {
+    document.documentElement.dataset.dataBootstrap = reason;
+    loadApp();
+  }
+  // 本地 file:// 预览或显式 DEMO：无需请求 API，直接用静态桥接数据
+  var params = new URLSearchParams(location.search);
+  if (location.protocol === 'file:' || params.get('data') === 'demo') {
+    start(params.get('data') === 'demo' ? 'demo' : 'static');
+    return;
+  }
+  var TIMEOUT_MS = 8000;
+  var settled = false;
+  var timer = setTimeout(function () {
+    if (settled) return;
+    settled = true;
+    start('timeout'); // 回退静态 LIVE_DATA，不覆盖
+  }, TIMEOUT_MS);
+  fetch('/api/data', { cache: 'no-store' })
+    .then(function (r) { if (!r.ok) throw new Error('http_' + r.status); return r.json(); })
+    .then(function (d) {
+      if (settled) return;
+      settled = true;
+      clearTimeout(timer);
+      // 只接受结构完整、含成功采集时间的 REAL 快照，避免坏数据覆盖静态回退
+      var status = d && d.meta && d.meta.update_status;
+      var ok = !!(d && Array.isArray(d.videos) && d.videos.length &&
+                  status && status.last_successful_collection);
+      if (ok) {
+        window.LIVE_DATA = d;
+        start('api');
+      } else {
+        start('api-invalid-fallback');
+      }
+    })
+    .catch(function () {
+      if (settled) return;
+      settled = true;
+      clearTimeout(timer);
+      start('api-error'); // 回退静态 LIVE_DATA，不覆盖
+    });
+})();
+</script>
 </body>
 </html>
