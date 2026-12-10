@@ -117,7 +117,7 @@
     trendView: 'heat',
     scene: '全部场景',
     risingOnly: false,
-    radarTab: 'keyword',
+    radarTab: 'hashtag',   // REAL 默认展示有真实数据源的 Hashtag tab（关键词趋势暂无真实源）
     bdTab: 'stages',
     chatStyle: '美国本土自然口语',
     customKeywords: []
@@ -272,7 +272,12 @@
 
   function filteredVideos() {
     let list = D.videos.slice();
-    if (state.brands.size) list = list.filter(v => state.brands.has(v.brand));
+    // 品牌筛选：竞品品牌榜与热门视频榜是不同数据源，视频无平台归属字段。
+    // 按 bridge 生成的 brand_tags（文案/@提及真实匹配）过滤，brand 字段仅作辅助。
+    if (state.brands.size) list = list.filter(v => {
+      const tags = v.brand_tags || [];
+      return Array.from(state.brands).some(b => tags.indexOf(b) >= 0 || v.brand === b);
+    });
     if (state.type !== 'all') list = list.filter(v => v.content_type === state.type);
     if (state.search) {
       const q = state.search.toLowerCase();
@@ -293,8 +298,9 @@
   function renderVideos() {
     const list = filteredVideos();
     $('#videoResults').innerHTML = `共 ${list.length} 条视频 · 数据源 ${dataTag()} · 互动率 = (赞+评+转)/播放${isLiveData() ? ' · 最后成功更新 ' + fmtTime(lastSuccess) + failNote + ' · 平台口径分别保留，未跨源相加' : ''}`;
+    const brandNoMatch = state.brands.size && !list.length && MODE === 'real';
     $('#videoGrid').innerHTML = list.length ? list.map(videoCard).join('')
-      : `<div class="mini-note" style="padding:30px;text-align:center;">${MODE === 'unavailable' ? '暂无真实数据' : '无匹配视频'}</div>`;
+      : `<div class="mini-note" style="padding:30px;text-align:center;">${MODE === 'unavailable' ? '暂无真实数据' : (brandNoMatch ? '该品牌在热门视频文案中暂无提及 · 竞品品牌榜与热门视频榜为不同数据源，视频无平台品牌归属字段' : '无匹配视频')}</div>`;
     bindVideoCards();
 
     $('#videoTable').innerHTML = `<thead><tr><th>封面/品牌</th><th>达人</th><th>发布时间</th><th>播放量</th><th>点赞</th><th>评论</th><th>分享</th><th>互动率</th><th>BGM</th><th>类型</th></tr></thead><tbody>` +
@@ -334,14 +340,30 @@
     const drawerImg = v.cover_url
       ? `<img class="cover-img" src="${esc(v.cover_url)}" alt="" onerror="this.style.display='none'">`
       : '';
+    const isDirect = v.video_url_type === 'direct';
+    const linkLabel = isDirect ? '查看原视频 ↗' : '在 TikTok 搜索 ↗';
+    const linkBtn = v.video_url
+      ? `<a href="${esc(v.video_url)}" target="_blank" rel="noopener" class="btn sm primary" style="text-decoration:none;">${linkLabel}</a>`
+      : '<span class="mini-note">链接 N/A</span>';
     const creatorHtml = v.video_url
-      ? `<a href="${esc(v.video_url)}" target="_blank" style="color:var(--brand)">${esc(v.creator)} ↗</a>`
+      ? `<a href="${esc(v.video_url)}" target="_blank" rel="noopener" style="color:var(--brand)">${esc(v.creator)} ↗</a>`
       : esc(v.creator);
+    const brandTags = (v.brand_tags && v.brand_tags.length)
+      ? v.brand_tags.map(t => `<span class="tag">${esc(t)}</span>`).join(' ')
+      : '';
+    // AI 拆解：DEMO 展示演示内容；REAL 下 S3 未启用，显示「暂未开放」，不显示一排 N/A
+    const aiBlock = isDemoData()
+      ? sections.map(([t, x]) => `<div class="ai-sec"><h6>${t}</h6><p>${esc(x || '暂无数据')}</p></div>`).join('')
+      : `<div class="ai-closed">AI 爆款拆解暂未开放<span class="mini-note" style="display:block;margin-top:6px;">独立 AI 配置保持关闭（S3 enabled=false），不产生外部请求或费用。原始采集指标见上方。</span></div>`;
     $('#drawerBody').innerHTML = `
       <div class="drawer-cover" style="background:${v.cover_gradient}">${drawerImg}${v.cover_label}<span class="demo-stamp">${gradeText}</span></div>
-      <div style="display:flex;gap:8px;align-items:center;margin-bottom:14px;">
-        <span class="tag">${v.brand}</span><span class="tag cyan">${v.content_type}</span>${gradeBadge(v)}
+      <div style="display:flex;gap:8px;align-items:center;margin-bottom:10px;flex-wrap:wrap;">
+        <span class="tag">${v.brand}</span>${brandTags}<span class="tag cyan">${v.content_type}</span>${gradeBadge(v)}
         <span class="status-pill demo">collection_status: ${isDemoData() ? 'demo' : 'readonly-web'}</span>
+      </div>
+      <div style="display:flex;align-items:center;gap:10px;margin-bottom:14px;">
+        ${linkBtn}
+        ${v.video_url_type === 'search' ? '<span class="mini-note">平台未提供原视频直链，此链接为按达人+文案生成的站内搜索</span>' : ''}
       </div>
       <div class="d-field"><span class="k">达人</span><span class="v">${creatorHtml} · ${fmt(v.followers)} 粉丝</span></div>
       <div class="d-field"><span class="k">发布时间</span><span class="v">${v.posted_at ? v.posted_at + ' (UTC)' : 'N/A'}</span></div>
@@ -349,8 +371,8 @@
       <div class="d-field"><span class="k">BGM</span><span class="v">${esc(v.bgm)}</span></div>
       <div class="d-field"><span class="k">Hashtag</span><span class="v">${v.hashtags.map(h => `<span class="tag">${h}</span>`).join(' ')}</span></div>
       <div class="d-field"><span class="k">来源/时间</span><span class="v mini-note">metrics_source: ${v.metrics_source} · collected_at: ${v.collected_at}</span></div>
-      <div class="section-label">AI 爆款拆解 <span class="ai-tag">${isDemoData() ? 'AI 分析 · 演示' : 'AI 分析 · 未启用'}</span></div>
-      ${sections.map(([t, x]) => `<div class="ai-sec"><h6>${t}</h6><p>${esc(x || (isDemoData() ? '暂无数据' : 'N/A（S3 AI 未启用）'))}</p></div>`).join('')}
+      <div class="section-label">AI 爆款拆解 <span class="ai-tag">${isDemoData() ? 'AI 分析 · 演示' : '暂未开放'}</span></div>
+      ${aiBlock}
       <div style="display:flex;gap:8px;margin-top:16px;">
         <button class="btn primary" id="drawerGen">✦ 生成类似创意脚本</button>
         <button class="btn" id="drawerFav">${state.favorites.has(v.id) ? '★ 已收藏' : '☆ 加入收藏'}</button>
@@ -447,7 +469,7 @@
   }
 
   function trendChart() {
-    if (MODE !== 'demo') return '<div class="mini-note" style="padding:30px;text-align:center;">暂无真实关键词趋势数据（本阶段无真实源，不使用 DEMO 曲线）</div>';
+    if (MODE !== 'demo') return '<div class="mini-note" style="padding:30px;text-align:center;">趋势曲线暂未开放 · 当前榜单热度变化见上方表格「热度变化」列（基于两次有效真实快照比较，无历史则 N/A）</div>';
     const series = [D.keywords[4], D.keywords[7], D.keywords[0]];
     const colors = ['var(--viz-series-8, #e11d48)', 'var(--viz-series-1, #4f46e5)', 'var(--viz-series-2, #0891b2)'];
     const w = 520, h = 170, pad = 30;

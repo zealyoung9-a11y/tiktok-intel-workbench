@@ -2,7 +2,7 @@
 /* 真实网页只读数据 · data_grade 见每条记录 · DEMO 占位字段不参与统计。 */
 window.LIVE_DATA = {
   "meta": {
-    "generated_at": "2026-12-10T05:45:18.278Z",
+    "generated_at": "2026-12-10T06:04:27.486Z",
     "note": "真实网页只读采集数据；DEMO 字段仅占位不参与统计；AI 分析未启用（S3 enabled=false）",
     "change_calculation": {
       "baseline_snapshot": "20261208-190909",
@@ -59,7 +59,9 @@ window.LIVE_DATA = {
         "reacher:video:susan-luckhardt:#1",
         "reacher:video:susan-luckhardt:#19"
       ]
-    }
+    },
+    "brand_tag_note": "竞品品牌榜与热门视频榜为不同数据源，视频无平台品牌归属字段；brand_tags 仅按视频文案/@提及的真实关键词匹配品牌榜名称生成，匹配不到为空，不虚构归属。",
+    "video_url_note": "video_url_type=direct 为页面真实视频链接；=search 为按达人+文案生成的 TikTok 站内搜索链接（非原视频，前端明确标注）；=none 无链接。"
   },
   "videos": [
     {
@@ -74,7 +76,8 @@ window.LIVE_DATA = {
       "cover_gradient": "linear-gradient(135deg,#64748b,#94a3b8)",
       "cover_url": "https://thumbnails.reacherapp.com/thumbnails/7711634587323010317.jpg",
       "cover_label": "Now THIS is a Black Friday deal I can get behind 😳",
-      "video_url": null,
+      "video_url": "https://www.tiktok.com/search?q=Susan%20Luckhardt%20Now%20THIS%20is%20a%20Black%20Friday%20deal%20I%20can%20get%20behind%20%F0%9F%98%B3",
+      "video_url_type": "search",
       "creator": "Susan Luckhardt",
       "followers": 240300,
       "posted_at": null,
@@ -93,7 +96,9 @@ window.LIVE_DATA = {
         "video_url",
         "comments",
         "shares"
-      ]
+      ],
+      "brand_tags": [],
+      "brand_tag_basis": null
     },
     {
       "id": "reacher:video:juan-machuka:#2",
@@ -107,7 +112,8 @@ window.LIVE_DATA = {
       "cover_gradient": "linear-gradient(135deg,#64748b,#94a3b8)",
       "cover_url": "https://thumbnails.reacherapp.com/thumbnails/7712538355052907789.jpg",
       "cover_label": "Con la caminadora UMAY puedes caminar mientras ves tus series favoritas. 📺",
-      "video_url": null,
+      "video_url": "https://www.tiktok.com/search?q=Juan%20Machuka%20Con%20la%20caminadora%20UMAY%20puedes%20caminar%20mientras%20ves%20tus%20series%20favoritas.%20%F0%9F%93%BA",
+      "video_url_type": "search",
       "creator": "Juan Machuka",
       "followers": 6400,
       "posted_at": null,
@@ -126,7 +132,9 @@ window.LIVE_DATA = {
         "video_url",
         "comments",
         "shares"
-      ]
+      ],
+      "brand_tags": [],
+      "brand_tag_basis": null
     },
     {
       "id": "reacher:video:ms-fine-ass:#3",
@@ -140,7 +148,8 @@ window.LIVE_DATA = {
       "cover_gradient": "linear-gradient(135deg,#64748b,#94a3b8)",
       "cover_url": "https://thumbnails.reacherapp.com/thumbnails/7712152641844874510.jpg",
       "cover_label": "I sometimes people don’t even recognize me",
-      "video_url": null,
+      "video_url": "https://www.tiktok.com/search?q=MS%20FINE%20ASS%F0%9F%AB%A6%20I%20sometimes%20people%20don%E2%80%99t%20even%20recognize%20me",
+      "video_url_type": "search",
       "creator": "MS FINE ASS🫦",
       "followers": 19400,
       "posted_at": null,
@@ -159,7 +168,9 @@ window.LIVE_DATA = {
         "video_url",
         "comments",
         "shares"
-      ]
+      ],
+      "brand_tags": [],
+      "brand_tag_basis": null
     },
     {
       "id": "reacher:video:addison-traviss:#4",
@@ -173,7 +184,8 @@ window.LIVE_DATA = {
       "cover_gradient": "linear-gradient(135deg,#64748b,#94a3b8)",
       "cover_url": "https://thumbnails.reacherapp.com/thumbnails/7712974828248108302.jpg",
       "cover_label": "N/A",
-      "video_url": null,
+      "video_url": "https://www.tiktok.com/search?q=addison.traviss",
+      "video_url_type": "search",
       "creator": "addison.traviss",
       "followers": 492700,
       "posted_at": null,
@@ -193,7 +205,9 @@ window.LIVE_DATA = {
         "video_url",
         "comments",
         "shares"
-      ]
+      ],
+      "brand_tags": [],
+      "brand_tag_basis": null
     },
     {
       "id": "reacher:video:melly-j-formula:#5",
@@ -207,7 +221,8 @@ window.LIVE_DATA = {
       "cover_gradient": "linear-gradient(135deg,#64748b,#94a3b8)",
       "cover_url": "https://thumbnails.reacherapp.com/thumbnails/7712905011763678477.jpg",
       "cover_label": "N/A",
-      "video_url": null,
+      "video_url": "https://www.tiktok.com/search?q=Melly%20J%20Formula",
+      "video_url_type": "search",
       "creator": "Melly J Formula",
       "followers": 232500,
       "posted_at": null,
@@ -227,7 +242,9 @@ window.LIVE_DATA = {
         "video_url",
         "comments",
         "shares"
-      ]
+      ],
+      "brand_tags": [],
+      "brand_tag_basis": null
     },
     {
       "id": "reacher:video:avs-collective:#6",
@@ -241,7 +258,8 @@ window.LIVE_DATA = {
       "cover_gradient": "linear-gradient(135deg,#64748b,#94a3b8)",
       "cover_url": "https://thumbnails.reacherapp.com/thumbnails/7711824726150204685.jpg",
       "cover_label": "BLACK FRIDAY DEAL! The Ninja NeverDull Knife Set features a built-in sharpener to keep your kitchen knives ready for every meal! The perfect Christmas gift for home cooks!",
-      "video_url": null,
+      "video_url": "https://www.tiktok.com/search?q=%E2%9C%A8%20AVS%20Collective%20%E2%9C%A8%20BLACK%20FRIDAY%20DEAL!%20The%20Ninja%20NeverDull%20Knife%20Set%20features%20a%20built-in%20sharpener%20to%20keep%20your%20kitchen%20k",
+      "video_url_type": "search",
       "creator": "✨ AVS Collective ✨",
       "followers": 16100,
       "posted_at": null,
@@ -260,7 +278,11 @@ window.LIVE_DATA = {
         "video_url",
         "comments",
         "shares"
-      ]
+      ],
+      "brand_tags": [
+        "Ninja Kitchen US"
+      ],
+      "brand_tag_basis": "文案/@提及关键词匹配（非平台品牌归属）"
     },
     {
       "id": "reacher:video:joy:#7",
@@ -274,7 +296,8 @@ window.LIVE_DATA = {
       "cover_gradient": "linear-gradient(135deg,#64748b,#94a3b8)",
       "cover_url": "https://thumbnails.reacherapp.com/thumbnails/7713040354508852493.jpg",
       "cover_label": "Replying to @Teondra Ivaree no more peeing yourselves girl 😭 I’m wearing a size small",
-      "video_url": null,
+      "video_url": "https://www.tiktok.com/search?q=JOY%20%F0%9F%92%95%20Replying%20to%20%40Teondra%20Ivaree%20no%20more%20peeing%20yourselves%20girl%20%F0%9F%98%AD%20I%E2%80%99m%20wearing%20a%20size%20small",
+      "video_url_type": "search",
       "creator": "JOY 💕",
       "followers": 195700,
       "posted_at": null,
@@ -293,7 +316,9 @@ window.LIVE_DATA = {
         "video_url",
         "comments",
         "shares"
-      ]
+      ],
+      "brand_tags": [],
+      "brand_tag_basis": null
     },
     {
       "id": "reacher:video:payton-s-hauls:#8",
@@ -307,7 +332,8 @@ window.LIVE_DATA = {
       "cover_gradient": "linear-gradient(135deg,#64748b,#94a3b8)",
       "cover_url": "https://thumbnails.reacherapp.com/thumbnails/7711763041838173470.jpg",
       "cover_label": "One of my favorite beauty products everyone should have one! Go ahead and claim that coupon on TikTok shop to get the best price for this! @Shark Beauty",
-      "video_url": null,
+      "video_url": "https://www.tiktok.com/search?q=Payton%E2%80%99s%20Hauls%20One%20of%20my%20favorite%20beauty%20products%20everyone%20should%20have%20one!%20Go%20ahead%20and%20claim%20that%20coupon%20on%20TikTok%20sho",
+      "video_url_type": "search",
       "creator": "Payton’s Hauls",
       "followers": 10400,
       "posted_at": null,
@@ -326,7 +352,9 @@ window.LIVE_DATA = {
         "video_url",
         "comments",
         "shares"
-      ]
+      ],
+      "brand_tags": [],
+      "brand_tag_basis": null
     },
     {
       "id": "reacher:video:sarah:#9",
@@ -340,7 +368,8 @@ window.LIVE_DATA = {
       "cover_gradient": "linear-gradient(135deg,#64748b,#94a3b8)",
       "cover_url": "https://thumbnails.reacherapp.com/thumbnails/7712235124082920717.jpg",
       "cover_label": "such a good and practical bundle!",
-      "video_url": null,
+      "video_url": "https://www.tiktok.com/search?q=Sarah%20such%20a%20good%20and%20practical%20bundle!",
+      "video_url_type": "search",
       "creator": "Sarah",
       "followers": 9800,
       "posted_at": null,
@@ -359,7 +388,9 @@ window.LIVE_DATA = {
         "video_url",
         "comments",
         "shares"
-      ]
+      ],
+      "brand_tags": [],
+      "brand_tag_basis": null
     },
     {
       "id": "reacher:video:aj-lott:#10",
@@ -373,7 +404,8 @@ window.LIVE_DATA = {
       "cover_gradient": "linear-gradient(135deg,#64748b,#94a3b8)",
       "cover_url": "https://thumbnails.reacherapp.com/thumbnails/7711759428294331679.jpg",
       "cover_label": "The ultimate sculpting leggings come in a three pack with something extrraaaa 😳🎁",
-      "video_url": null,
+      "video_url": "https://www.tiktok.com/search?q=AJ%20Lott%20The%20ultimate%20sculpting%20leggings%20come%20in%20a%20three%20pack%20with%20something%20extrraaaa%20%F0%9F%98%B3%F0%9F%8E%81",
+      "video_url_type": "search",
       "creator": "AJ Lott",
       "followers": 1000000,
       "posted_at": null,
@@ -392,7 +424,9 @@ window.LIVE_DATA = {
         "video_url",
         "comments",
         "shares"
-      ]
+      ],
+      "brand_tags": [],
+      "brand_tag_basis": null
     },
     {
       "id": "reacher:video:yvonniedior:#11",
@@ -406,7 +440,8 @@ window.LIVE_DATA = {
       "cover_gradient": "linear-gradient(135deg,#64748b,#94a3b8)",
       "cover_url": "https://thumbnails.reacherapp.com/thumbnails/7711954145296616717.jpg",
       "cover_label": "Replying to @Alayah McCullough For my mid-size curvy girls who are worried about shapewear sizing, this is for you! This everyday smoothing shapewear is bathroom-friendly, so you don't have to take it off when you need to use the bathroom.",
-      "video_url": null,
+      "video_url": "https://www.tiktok.com/search?q=Yvonniedior%20Replying%20to%20%40Alayah%20McCullough%20For%20my%20mid-size%20curvy%20girls%20who%20are%20worried%20about%20shapewear%20sizing%2C%20this%20is%20f",
+      "video_url_type": "search",
       "creator": "Yvonniedior",
       "followers": 271600,
       "posted_at": null,
@@ -425,7 +460,9 @@ window.LIVE_DATA = {
         "video_url",
         "comments",
         "shares"
-      ]
+      ],
+      "brand_tags": [],
+      "brand_tag_basis": null
     },
     {
       "id": "reacher:video:juliana:#12",
@@ -439,7 +476,8 @@ window.LIVE_DATA = {
       "cover_gradient": "linear-gradient(135deg,#64748b,#94a3b8)",
       "cover_url": "https://thumbnails.reacherapp.com/thumbnails/7711863642504875294.jpg",
       "cover_label": "Replying to @Dani anti-aging! Toner! 10 years younger! Skin care! Wrinkles! Botox! Middleaged women! Facial line extensions",
-      "video_url": null,
+      "video_url": "https://www.tiktok.com/search?q=Juliana%20Replying%20to%20%40Dani%20anti-aging!%20Toner!%2010%20years%20younger!%20Skin%20care!%20Wrinkles!%20Botox!%20Middleaged%20women!%20Facial%20line",
+      "video_url_type": "search",
       "creator": "Juliana",
       "followers": 587200,
       "posted_at": null,
@@ -458,7 +496,9 @@ window.LIVE_DATA = {
         "video_url",
         "comments",
         "shares"
-      ]
+      ],
+      "brand_tags": [],
+      "brand_tag_basis": null
     },
     {
       "id": "reacher:video:sam:#13",
@@ -472,7 +512,8 @@ window.LIVE_DATA = {
       "cover_gradient": "linear-gradient(135deg,#64748b,#94a3b8)",
       "cover_url": "https://thumbnails.reacherapp.com/thumbnails/7712515332027567374.jpg",
       "cover_label": "Whats the best way to train abs?",
-      "video_url": null,
+      "video_url": "https://www.tiktok.com/search?q=Sam%20Whats%20the%20best%20way%20to%20train%20abs%3F",
+      "video_url_type": "search",
       "creator": "Sam",
       "followers": 514600,
       "posted_at": null,
@@ -491,7 +532,9 @@ window.LIVE_DATA = {
         "video_url",
         "comments",
         "shares"
-      ]
+      ],
+      "brand_tags": [],
+      "brand_tag_basis": null
     },
     {
       "id": "reacher:video::#14",
@@ -505,7 +548,8 @@ window.LIVE_DATA = {
       "cover_gradient": "linear-gradient(135deg,#64748b,#94a3b8)",
       "cover_url": "https://thumbnails.reacherapp.com/thumbnails/7711976424206273806.jpg",
       "cover_label": "𝐀 𝐌 𝐀 𝐍 𝐃 𝐀🇲🇽🤍",
-      "video_url": null,
+      "video_url": "https://www.tiktok.com/search?q=%F0%9D%90%80%20%F0%9D%90%8C%20%F0%9D%90%80%20%F0%9D%90%8D%20%F0%9D%90%83%20%F0%9D%90%80%F0%9F%87%B2%F0%9F%87%BD%F0%9F%A4%8D%20%F0%9D%90%80%20%F0%9D%90%8C%20%F0%9D%90%80%20%F0%9D%90%8D%20%F0%9D%90%83%20%F0%9D%90%80%F0%9F%87%B2%F0%9F%87%BD%F0%9F%A4%8D",
+      "video_url_type": "search",
       "creator": "𝐀 𝐌 𝐀 𝐍 𝐃 𝐀🇲🇽🤍",
       "followers": 3000000,
       "posted_at": null,
@@ -524,7 +568,9 @@ window.LIVE_DATA = {
         "video_url",
         "comments",
         "shares"
-      ]
+      ],
+      "brand_tags": [],
+      "brand_tag_basis": null
     },
     {
       "id": "reacher:video:alana-calvs:#15",
@@ -538,7 +584,8 @@ window.LIVE_DATA = {
       "cover_gradient": "linear-gradient(135deg,#64748b,#94a3b8)",
       "cover_url": "https://thumbnails.reacherapp.com/thumbnails/7711959284564708621.jpg",
       "cover_label": "Sculpting trackpants??? Say less @Halara_official",
-      "video_url": null,
+      "video_url": "https://www.tiktok.com/search?q=Alana%20Calvs%20Sculpting%20trackpants%3F%3F%3F%20Say%20less%20%40Halara_official",
+      "video_url_type": "search",
       "creator": "Alana Calvs",
       "followers": 52400,
       "posted_at": null,
@@ -557,7 +604,12 @@ window.LIVE_DATA = {
         "video_url",
         "comments",
         "shares"
-      ]
+      ],
+      "brand_tags": [
+        "Halara Glam",
+        "Halara US"
+      ],
+      "brand_tag_basis": "文案/@提及关键词匹配（非平台品牌归属）"
     },
     {
       "id": "reacher:video:alle:#16",
@@ -571,7 +623,8 @@ window.LIVE_DATA = {
       "cover_gradient": "linear-gradient(135deg,#64748b,#94a3b8)",
       "cover_url": "https://thumbnails.reacherapp.com/thumbnails/7711847852711906574.jpg",
       "cover_label": "Ahhhhh it's back you just need to scroll right on the listing!!",
-      "video_url": null,
+      "video_url": "https://www.tiktok.com/search?q=Alle%20Ahhhhh%20it's%20back%20you%20just%20need%20to%20scroll%20right%20on%20the%20listing!!",
+      "video_url_type": "search",
       "creator": "Alle",
       "followers": 309200,
       "posted_at": null,
@@ -590,7 +643,9 @@ window.LIVE_DATA = {
         "video_url",
         "comments",
         "shares"
-      ]
+      ],
+      "brand_tags": [],
+      "brand_tag_basis": null
     },
     {
       "id": "reacher:video:dyl:#17",
@@ -604,7 +659,8 @@ window.LIVE_DATA = {
       "cover_gradient": "linear-gradient(135deg,#64748b,#94a3b8)",
       "cover_url": "https://thumbnails.reacherapp.com/thumbnails/7712166832936897805.jpg",
       "cover_label": "Black friday is the BEST 🎄",
-      "video_url": null,
+      "video_url": "https://www.tiktok.com/search?q=dyl%20Black%20friday%20is%20the%20BEST%20%F0%9F%8E%84",
+      "video_url_type": "search",
       "creator": "dyl",
       "followers": 56600,
       "posted_at": null,
@@ -623,7 +679,9 @@ window.LIVE_DATA = {
         "video_url",
         "comments",
         "shares"
-      ]
+      ],
+      "brand_tags": [],
+      "brand_tag_basis": null
     },
     {
       "id": "reacher:video:abbi:#18",
@@ -637,7 +695,8 @@ window.LIVE_DATA = {
       "cover_gradient": "linear-gradient(135deg,#64748b,#94a3b8)",
       "cover_url": "https://thumbnails.reacherapp.com/thumbnails/7711657554018897182.jpg",
       "cover_label": "the upgraded never dull knives are finally on sale!",
-      "video_url": null,
+      "video_url": "https://www.tiktok.com/search?q=abbi%20%F0%9F%8D%85%20the%20upgraded%20never%20dull%20knives%20are%20finally%20on%20sale!",
+      "video_url_type": "search",
       "creator": "abbi 🍅",
       "followers": 42100,
       "posted_at": null,
@@ -656,7 +715,9 @@ window.LIVE_DATA = {
         "video_url",
         "comments",
         "shares"
-      ]
+      ],
+      "brand_tags": [],
+      "brand_tag_basis": null
     },
     {
       "id": "reacher:video:susan-luckhardt:#19",
@@ -670,7 +731,8 @@ window.LIVE_DATA = {
       "cover_gradient": "linear-gradient(135deg,#64748b,#94a3b8)",
       "cover_url": "https://thumbnails.reacherapp.com/thumbnails/7712743053865405710.jpg",
       "cover_label": "now this is a freaking holiday sale 😳🎁🎄",
-      "video_url": null,
+      "video_url": "https://www.tiktok.com/search?q=Susan%20Luckhardt%20now%20this%20is%20a%20freaking%20holiday%20sale%20%F0%9F%98%B3%F0%9F%8E%81%F0%9F%8E%84",
+      "video_url_type": "search",
       "creator": "Susan Luckhardt",
       "followers": 240300,
       "posted_at": null,
@@ -689,7 +751,9 @@ window.LIVE_DATA = {
         "video_url",
         "comments",
         "shares"
-      ]
+      ],
+      "brand_tags": [],
+      "brand_tag_basis": null
     },
     {
       "id": "reacher:video:tete-keke:#20",
@@ -703,7 +767,8 @@ window.LIVE_DATA = {
       "cover_gradient": "linear-gradient(135deg,#64748b,#94a3b8)",
       "cover_url": "https://thumbnails.reacherapp.com/thumbnails/7711933563863665933.jpg",
       "cover_label": "with @msprittyjd GOATEDD and for that price I’m ordering another one!",
-      "video_url": null,
+      "video_url": "https://www.tiktok.com/search?q=TETE%26KEKE%F0%9F%91%AD%F0%9F%8F%BE%20with%20%40msprittyjd%20GOATEDD%20and%20for%20that%20price%20I%E2%80%99m%20ordering%20another%20one!",
+      "video_url_type": "search",
       "creator": "TETE&KEKE👭🏾",
       "followers": 313400,
       "posted_at": null,
@@ -722,7 +787,9 @@ window.LIVE_DATA = {
         "video_url",
         "comments",
         "shares"
-      ]
+      ],
+      "brand_tags": [],
+      "brand_tag_basis": null
     },
     {
       "id": "echotik:video:victoriassecret:1-1-2515-3756200-25800-34-1185",
@@ -737,6 +804,7 @@ window.LIVE_DATA = {
       "cover_url": "https://cdn.echotik.live/51983fb7d3a0dc4971785c45fe759a6b/6b1b8dda/video-cover/434/7711401874641014046.jpg",
       "cover_label": "#victoriassecret",
       "video_url": "https://echotik.live/videos/7711401874641014046",
+      "video_url_type": "direct",
       "creator": "#victoriassecret",
       "followers": 78700,
       "posted_at": null,
@@ -754,7 +822,9 @@ window.LIVE_DATA = {
       "growth_trend": "N/A",
       "ai_breakdown": null,
       "source_page": "topSellingVideos",
-      "missing_fields": []
+      "missing_fields": [],
+      "brand_tags": [],
+      "brand_tag_basis": null
     },
     {
       "id": "echotik:video:encontr-el-polvo-ll-vate-el-tuyo-hoy-porq-estan-en-oferta-econ-mica-polvo-maquillaje-maquillajedeojos-maquillajetutorial:2-1-1758-3195300-85100-278-3583",
@@ -769,6 +839,7 @@ window.LIVE_DATA = {
       "cover_url": "https://cdn.echotik.live/d61f83319e4e04c11b08c4100ca86665/6b1b8dda/video-cover/246/7711952425782955278.jpg",
       "cover_label": "Encontré el polvo llévate el tuyo hoy porq estan en oferta económica #polvo #maquillaje #maquillajedeojos #maquillajetutorial",
       "video_url": "https://echotik.live/videos/7711952425782955278",
+      "video_url_type": "direct",
       "creator": "Encontré el polvo llévate el tuyo hoy porq estan en oferta económica #polvo #maquillaje #maquillajedeojos #maquillajetutorial",
       "followers": 8776,
       "posted_at": null,
@@ -789,7 +860,9 @@ window.LIVE_DATA = {
       "growth_trend": "N/A",
       "ai_breakdown": null,
       "source_page": "topSellingVideos",
-      "missing_fields": []
+      "missing_fields": [],
+      "brand_tags": [],
+      "brand_tag_basis": null
     },
     {
       "id": "echotik:video:he-didn-t-expect-that-to-happen-luxe-colorchangingfoundation-darkundereyes-foundation-undereyeconcealer:3-1-1584-6947000-44500-2408-3387",
@@ -804,6 +877,7 @@ window.LIVE_DATA = {
       "cover_url": "https://cdn.echotik.live/ee3af8a98acef30a05eb87137985e96d/6b1b8dda/video-cover/178/7713592391051021598.jpeg",
       "cover_label": "He didn’t expect that to happen 👀 #luxe #colorchangingfoundation #darkundereyes #foundation #undereyeconcealer",
       "video_url": "https://echotik.live/videos/7713592391051021598",
+      "video_url_type": "direct",
       "creator": "He didn’t expect that to happen 👀 #luxe #colorchangingfoundation #darkundereyes #foundation #undereyeconcealer",
       "followers": 22500,
       "posted_at": null,
@@ -825,7 +899,9 @@ window.LIVE_DATA = {
       "growth_trend": "N/A",
       "ai_breakdown": null,
       "source_page": "topSellingVideos",
-      "missing_fields": []
+      "missing_fields": [],
+      "brand_tags": [],
+      "brand_tag_basis": null
     },
     {
       "id": "echotik:video:these-are-so-cool-ledlights:4-2-1240-4362200-6352-60-1317",
@@ -840,6 +916,7 @@ window.LIVE_DATA = {
       "cover_url": "https://cdn.echotik.live/2184bbd1332b3688d8aff9a187fa22b8/6b1b8dda/video-cover/879/7698962035068931342.jpg",
       "cover_label": "These are so cool #ledlights",
       "video_url": "https://echotik.live/videos/7698962035068931342",
+      "video_url_type": "direct",
       "creator": "These are so cool #ledlights",
       "followers": 52500,
       "posted_at": null,
@@ -857,7 +934,9 @@ window.LIVE_DATA = {
       "growth_trend": "N/A",
       "ai_breakdown": null,
       "source_page": "topSellingVideos",
-      "missing_fields": []
+      "missing_fields": [],
+      "brand_tags": [],
+      "brand_tag_basis": null
     },
     {
       "id": "echotik:video:lifehackvideo-doordash-giftcards-tiktokshopfinds-tiktokshopblackfriday:5-1-887-200000-825-13-83",
@@ -872,6 +951,7 @@ window.LIVE_DATA = {
       "cover_url": "https://cdn.echotik.live/14a989dd5a1fc85cea92eb80f22a9b01/6b1b8dda/video-cover/992/7711900301531368717.jpg",
       "cover_label": "#lifehackvideo #doordash #giftcards #tiktokshopfinds #tiktokshopblackfriday",
       "video_url": "https://echotik.live/videos/7711900301531368717",
+      "video_url_type": "direct",
       "creator": "#lifehackvideo #doordash #giftcards #tiktokshopfinds #tiktokshopblackfriday",
       "followers": 5464,
       "posted_at": null,
@@ -893,7 +973,9 @@ window.LIVE_DATA = {
       "growth_trend": "N/A",
       "ai_breakdown": null,
       "source_page": "topSellingVideos",
-      "missing_fields": []
+      "missing_fields": [],
+      "brand_tags": [],
+      "brand_tag_basis": null
     },
     {
       "id": "echotik:video:the-dual-line-effect-you-didn-t-know-you-needed-blackfriday-dealsforyoudays-christmasgift-diyproject-thanksandgiving:6-1-882-2975300-16500-169-3040",
@@ -908,6 +990,7 @@ window.LIVE_DATA = {
       "cover_url": "https://cdn.echotik.live/d58392b636693da6ec373c63f7bd8161/6b1b8dda/video-cover/652/7711297285086252301.jpg",
       "cover_label": "The dual-line effect you didn't know you needed. 🔥#blackfriday #dealsforyoudays #christmasgift #diyproject #thanksandgiving",
       "video_url": "https://echotik.live/videos/7711297285086252301",
+      "video_url_type": "direct",
       "creator": "The dual-line effect you didn't know you needed. 🔥#blackfriday #dealsforyoudays #christmasgift #diyproject #thanksandgiving",
       "followers": 4359,
       "posted_at": null,
@@ -929,7 +1012,9 @@ window.LIVE_DATA = {
       "growth_trend": "N/A",
       "ai_breakdown": null,
       "source_page": "topSellingVideos",
-      "missing_fields": []
+      "missing_fields": [],
+      "brand_tags": [],
+      "brand_tag_basis": null
     },
     {
       "id": "echotik:video:ps5-controller-portable-charger-i-should-ve-hid-it-until-christmas-but-i-couldn-t-wait-for-him-to-see-it-ps5-ps5controller-rechargable-portablecharger-christmasgiftidea:7-1-859-2332300-41100-337-6097",
@@ -944,6 +1029,7 @@ window.LIVE_DATA = {
       "cover_url": "https://cdn.echotik.live/e61f3bbeb02da67f1b9421fb9d03b125/6b1b8dda/video-cover/9/7696560925641329933.jpeg",
       "cover_label": "PS5 Controller Portable Charger 🔋🎮. I should’ve hid it until Christmas but I couldn’t wait for him to see it 😂😍 #ps5 #ps5controller #rechargable #portablecharger #christmasgiftidea",
       "video_url": "https://echotik.live/videos/7696560925641329933",
+      "video_url_type": "direct",
       "creator": "PS5 Controller Portable Charger 🔋🎮. I should’ve hid it until Christmas but I couldn’t wait for him to see it 😂😍 #ps5 #ps5controller #rechargable #portablecharger #christmasgiftidea",
       "followers": 21900,
       "posted_at": null,
@@ -965,7 +1051,9 @@ window.LIVE_DATA = {
       "growth_trend": "N/A",
       "ai_breakdown": null,
       "source_page": "topSellingVideos",
-      "missing_fields": []
+      "missing_fields": [],
+      "brand_tags": [],
+      "brand_tag_basis": null
     },
     {
       "id": "echotik:video:playstation-gta6-giftcard:8-1-839-487100-3643-164-41",
@@ -980,6 +1068,7 @@ window.LIVE_DATA = {
       "cover_url": "https://cdn.echotik.live/89c54976a8895e4fd307ac8e05554259/6b1b8dda/video-cover/384/7713470527100259598.jpg",
       "cover_label": "#playstation #gta6 #giftcard",
       "video_url": "https://echotik.live/videos/7713470527100259598",
+      "video_url_type": "direct",
       "creator": "#playstation #gta6 #giftcard",
       "followers": 19600,
       "posted_at": null,
@@ -999,7 +1088,9 @@ window.LIVE_DATA = {
       "growth_trend": "N/A",
       "ai_breakdown": null,
       "source_page": "topSellingVideos",
-      "missing_fields": []
+      "missing_fields": [],
+      "brand_tags": [],
+      "brand_tag_basis": null
     },
     {
       "id": "echotik:video:she-s-going-to-love-this-comfrt-cmfrtpenguin-comfrtpenguin-giftidea-her:9-1-808-362100-1315-14-165",
@@ -1014,6 +1105,7 @@ window.LIVE_DATA = {
       "cover_url": "https://cdn.echotik.live/942fcf89c7ec5fde8a6004283f88d994/6b1b8dda/video-cover/88/7711122358244740383.jpeg",
       "cover_label": "She’s going to love this #comfrt #cmfrtpenguin #comfrtpenguin #giftidea #her",
       "video_url": "https://echotik.live/videos/7711122358244740383",
+      "video_url_type": "direct",
       "creator": "She’s going to love this #comfrt #cmfrtpenguin #comfrtpenguin #giftidea #her",
       "followers": 194100,
       "posted_at": null,
@@ -1035,7 +1127,9 @@ window.LIVE_DATA = {
       "growth_trend": "N/A",
       "ai_breakdown": null,
       "source_page": "topSellingVideos",
-      "missing_fields": []
+      "missing_fields": [],
+      "brand_tags": [],
+      "brand_tag_basis": null
     },
     {
       "id": "echotik:video:make-your-own-dumpling-so-much-cooler-than-buying-one-squishy-crafts-giftsforkids:10-1-793-4801800-40200-140-13600",
@@ -1050,6 +1144,7 @@ window.LIVE_DATA = {
       "cover_url": "https://cdn.echotik.live/c3ac84ab6f1c762b99f7d9fec6246623/6b1b8dda/video-cover/999/7711552418441334047.jpg",
       "cover_label": "make your own dumpling?! So much cooler than buying one! #squishy #crafts #giftsforkids",
       "video_url": "https://echotik.live/videos/7711552418441334047",
+      "video_url_type": "direct",
       "creator": "make your own dumpling?! So much cooler than buying one! #squishy #crafts #giftsforkids",
       "followers": 36700,
       "posted_at": null,
@@ -1069,7 +1164,9 @@ window.LIVE_DATA = {
       "growth_trend": "N/A",
       "ai_breakdown": null,
       "source_page": "topSellingVideos",
-      "missing_fields": []
+      "missing_fields": [],
+      "brand_tags": [],
+      "brand_tag_basis": null
     },
     {
       "id": "echotik:video:exh-beauty:11-1-750-222500-876-66-186",
@@ -1084,6 +1181,7 @@ window.LIVE_DATA = {
       "cover_url": "https://cdn.echotik.live/234484da47a0fddf6afe5ab9bdf87c85/6b1b8dda/video-cover/50/7711057448097860877.jpeg",
       "cover_label": "N I K K I 🏜️",
       "video_url": "https://echotik.live/videos/7711057448097860877",
+      "video_url_type": "direct",
       "creator": "@EXH Beauty",
       "followers": 13900,
       "posted_at": null,
@@ -1099,7 +1197,9 @@ window.LIVE_DATA = {
       "growth_trend": "N/A",
       "ai_breakdown": null,
       "source_page": "topSellingVideos",
-      "missing_fields": []
+      "missing_fields": [],
+      "brand_tags": [],
+      "brand_tag_basis": null
     },
     {
       "id": "echotik:video:ba-arte-no-tiene-que-ser-aburrido-este-altavoz-2-en-1-te-mantendr-entretenido-putare-greenish-inductionspeaker-phoneholderstand-tiktokshopjumpstartsale:12-1-733-659800-3137-28-965",
@@ -1114,6 +1214,7 @@ window.LIVE_DATA = {
       "cover_url": "https://cdn.echotik.live/37852a23b5f9af4b3116e2a9409485ff/6b1b8dda/video-cover/296/7711223937073499406.jpg",
       "cover_label": "¡Bañarte no tiene que ser aburrido! Este altavoz 2 en 1 te mantendrá entretenido. #putare #Greenish #inductionspeaker #phoneholderstand #tiktokshopjumpstartsale",
       "video_url": "https://echotik.live/videos/7711223937073499406",
+      "video_url_type": "direct",
       "creator": "¡Bañarte no tiene que ser aburrido! Este altavoz 2 en 1 te mantendrá entretenido. #putare #Greenish #inductionspeaker #phoneholderstand #tiktokshopjumpstartsale",
       "followers": 196,
       "posted_at": null,
@@ -1135,7 +1236,9 @@ window.LIVE_DATA = {
       "growth_trend": "N/A",
       "ai_breakdown": null,
       "source_page": "topSellingVideos",
-      "missing_fields": []
+      "missing_fields": [],
+      "brand_tags": [],
+      "brand_tag_basis": null
     },
     {
       "id": "echotik:video:i-even-got-these-cute-little-bags-on-tiktok-shop-to-keep-my-power-banks-in-it-s-the-perfect-little-accessory-to-keep-in-your-bag-tiktokshopblackfriday-portablecharger-accessoriesforwomen-gadgetsforwomen-bagmusthaves:13-1-711-5798600-31300-366-7116",
@@ -1150,6 +1253,7 @@ window.LIVE_DATA = {
       "cover_url": "https://cdn.echotik.live/b28d845995c7af38d4a7c3cb359c3135/6b1b8dda/video-cover/795/7706171140313451806.jpg",
       "cover_label": "I even got these cute little bags on TikTok Shop to keep my power banks in. It's the perfect little accessory to keep in your bag! #tiktokshopblackfriday#PortableCharger#AccessoriesForWomen#GadgetsForWomen#BagMustHaves",
       "video_url": "https://echotik.live/videos/7706171140313451806",
+      "video_url_type": "direct",
       "creator": "I even got these cute little bags on TikTok Shop to keep my power banks in. It's the perfect little accessory to keep in your bag! #tiktokshopblackfriday#PortableCharger#AccessoriesForWomen#GadgetsForWomen#BagMustHaves",
       "followers": 10300,
       "posted_at": null,
@@ -1171,7 +1275,9 @@ window.LIVE_DATA = {
       "growth_trend": "N/A",
       "ai_breakdown": null,
       "source_page": "topSellingVideos",
-      "missing_fields": []
+      "missing_fields": [],
+      "brand_tags": [],
+      "brand_tag_basis": null
     },
     {
       "id": "echotik:video:do-not-let-gta6-fans-see-this-gta6-ps5-christmasgift-tiktokshop-tiktokshopholidayhaul:14-1-690-213000-1270-9-993",
@@ -1186,6 +1292,7 @@ window.LIVE_DATA = {
       "cover_url": "https://cdn.echotik.live/22ad37b19eb5275a134287569ec244b7/6b1b8dda/video-cover/990/7716495868819492109.jpg",
       "cover_label": "DO NOT let GTA6 fans see this…😳 #GTA6 #PS5 #christmasgift #tiktokshop #tiktokshopholidayhaul",
       "video_url": "https://echotik.live/videos/7716495868819492109",
+      "video_url_type": "direct",
       "creator": "DO NOT let GTA6 fans see this…😳 #GTA6 #PS5 #christmasgift #tiktokshop #tiktokshopholidayhaul",
       "followers": 40200,
       "posted_at": null,
@@ -1207,7 +1314,9 @@ window.LIVE_DATA = {
       "growth_trend": "N/A",
       "ai_breakdown": null,
       "source_page": "topSellingVideos",
-      "missing_fields": []
+      "missing_fields": [],
+      "brand_tags": [],
+      "brand_tag_basis": null
     },
     {
       "id": "echotik:video:never-going-back-omg:15-1-674-5190100-76200-413-1408",
@@ -1222,6 +1331,7 @@ window.LIVE_DATA = {
       "cover_url": "https://cdn.echotik.live/6d201b1dca22b34fa85024231f854b41/6b1b8dda/video-cover/748/7711746642696867085.jpg",
       "cover_label": "never going back omg",
       "video_url": "https://echotik.live/videos/7711746642696867085",
+      "video_url_type": "direct",
       "creator": "never going back omg",
       "followers": 10200,
       "posted_at": null,
@@ -1237,7 +1347,9 @@ window.LIVE_DATA = {
       "growth_trend": "N/A",
       "ai_breakdown": null,
       "source_page": "topSellingVideos",
-      "missing_fields": []
+      "missing_fields": [],
+      "brand_tags": [],
+      "brand_tag_basis": null
     },
     {
       "id": "echotik:video:driving-with-a-dirty-windshield-is-seriously-dangerous-grab-this-windshield-brush-and-clean-it-up-now-car-carwindowcleaning-carcleaning-tiktokshopblackfriday-discoveryourgift:16-1-670-2918400-4720-19-937",
@@ -1252,6 +1364,7 @@ window.LIVE_DATA = {
       "cover_url": "https://cdn.echotik.live/185a6b11efa1afef5a9810744854efbc/6b1b8dda/video-cover/161/7706169745468329230.jpeg",
       "cover_label": "Driving with a dirty windshield is seriously dangerous, grab this windshield brush and clean it up now!!!🤫🧼#car #carwindowcleaning #carcleaning #tiktokshopblackfriday #discoveryourgift",
       "video_url": "https://echotik.live/videos/7706169745468329230",
+      "video_url_type": "direct",
       "creator": "Driving with a dirty windshield is seriously dangerous, grab this windshield brush and clean it up now!!!🤫🧼#car #carwindowcleaning #carcleaning #tiktokshopblackfriday #discoveryourgift",
       "followers": 83300,
       "posted_at": null,
@@ -1273,7 +1386,9 @@ window.LIVE_DATA = {
       "growth_trend": "N/A",
       "ai_breakdown": null,
       "source_page": "topSellingVideos",
-      "missing_fields": []
+      "missing_fields": [],
+      "brand_tags": [],
+      "brand_tag_basis": null
     },
     {
       "id": "echotik:video:makeup-bag-dream-makeupbag-chicfinds-makeuporganization-travelmakeupbag-tiktokshopblackfriday:17-1-669-1176200-4868-4-566",
@@ -1288,6 +1403,7 @@ window.LIVE_DATA = {
       "cover_url": "https://cdn.echotik.live/2b3963667a7113a31428fa51906a0b42/6b1b8dda/video-cover/947/7709426874446892301.jpg",
       "cover_label": "makeup bag dream 🥹🎀✨ #makeupbag #chicfinds #makeuporganization #travelmakeupbag #tiktokshopblackfriday",
       "video_url": "https://echotik.live/videos/7709426874446892301",
+      "video_url_type": "direct",
       "creator": "makeup bag dream 🥹🎀✨ #makeupbag #chicfinds #makeuporganization #travelmakeupbag #tiktokshopblackfriday",
       "followers": 13100,
       "posted_at": null,
@@ -1309,7 +1425,9 @@ window.LIVE_DATA = {
       "growth_trend": "N/A",
       "ai_breakdown": null,
       "source_page": "topSellingVideos",
-      "missing_fields": []
+      "missing_fields": [],
+      "brand_tags": [],
+      "brand_tag_basis": null
     },
     {
       "id": "echotik:video:a-christmas-gift-dad-will-actually-use-keeps-screws-and-tools-in-place-while-working-on-the-car-a-must-have-for-every-garage-mechanic-christmasgift-mechanictools-giftfordad-carrepairtools:18-1-634-1263400-5465-62-896",
@@ -1324,6 +1442,7 @@ window.LIVE_DATA = {
       "cover_url": "https://cdn.echotik.live/e882e265c97bd74605aff328829578fe/6b1b8dda/video-cover/936/7715098834610785566.jpg",
       "cover_label": "A Christmas gift Dad will actually use! 🎄🔧 Keeps screws and tools in place while working on the car. A must-have for every garage! #mechanic #christmasgift #mechanictools #giftfordad #carrepairtools",
       "video_url": "https://echotik.live/videos/7715098834610785566",
+      "video_url_type": "direct",
       "creator": "A Christmas gift Dad will actually use! 🎄🔧 Keeps screws and tools in place while working on the car. A must-have for every garage! #mechanic #christmasgift #mechanictools #giftfordad #carrepairtools",
       "followers": 20400,
       "posted_at": null,
@@ -1345,7 +1464,9 @@ window.LIVE_DATA = {
       "growth_trend": "N/A",
       "ai_breakdown": null,
       "source_page": "topSellingVideos",
-      "missing_fields": []
+      "missing_fields": [],
+      "brand_tags": [],
+      "brand_tag_basis": null
     },
     {
       "id": "echotik:video:how-to-stay-warm-on-the-jobsite-this-winter-workpants-bluecollar-bluecollarhusband-winterworkpants-bluecollarman:19-2-630-7482800-38400-423-19300",
@@ -1360,6 +1481,7 @@ window.LIVE_DATA = {
       "cover_url": "https://cdn.echotik.live/dd4114643bae6b7ac0c5db49f1d91f29/6b1b8dda/video-cover/991/7685870192705932574.jpg",
       "cover_label": "How to stay warm on the jobsite this winter #workpants #bluecollar #bluecollarhusband #winterworkpants #bluecollarman",
       "video_url": "https://echotik.live/videos/7685870192705932574",
+      "video_url_type": "direct",
       "creator": "How to stay warm on the jobsite this winter #workpants #bluecollar #bluecollarhusband #winterworkpants #bluecollarman",
       "followers": 65000,
       "posted_at": null,
@@ -1381,7 +1503,9 @@ window.LIVE_DATA = {
       "growth_trend": "N/A",
       "ai_breakdown": null,
       "source_page": "topSellingVideos",
-      "missing_fields": []
+      "missing_fields": [],
+      "brand_tags": [],
+      "brand_tag_basis": null
     },
     {
       "id": "echotik:video:无标题:20-2-629-8886400-366700-443-4415",
@@ -1396,6 +1520,7 @@ window.LIVE_DATA = {
       "cover_url": "https://cdn.echotik.live/10bc6ef1efa5579dc61e390ef5dfd0e7/6b1b8dda/video-cover/599/7675126753056148767.jpg",
       "cover_label": "N/A",
       "video_url": "https://echotik.live/videos/7675126753056148767",
+      "video_url_type": "direct",
       "creator": "无标题",
       "followers": 69000,
       "posted_at": null,
@@ -1411,7 +1536,9 @@ window.LIVE_DATA = {
       "growth_trend": "N/A",
       "ai_breakdown": null,
       "source_page": "topSellingVideos",
-      "missing_fields": []
+      "missing_fields": [],
+      "brand_tags": [],
+      "brand_tag_basis": null
     }
   ],
   "hashtags": [
