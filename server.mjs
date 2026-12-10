@@ -24,7 +24,10 @@ const PORT = Number(process.env.PORT || 3000);
 const HOST = '0.0.0.0';
 const DATA_FILE = path.join(ROOT, 'data', 'live.json');
 
-const SUPABASE_URL = (process.env.SUPABASE_URL || '').replace(/\/$/, '');
+function normalizeSupabaseUrl(raw) {
+  try { return new URL(raw).origin; } catch (_) { return ''; }
+}
+const SUPABASE_URL = normalizeSupabaseUrl(process.env.SUPABASE_URL || '');
 const SUPABASE_ANON_KEY = process.env.SUPABASE_ANON_KEY || '';
 const CACHE_MS = 60_000;
 let cache = { at: 0, payload: null, source: null };

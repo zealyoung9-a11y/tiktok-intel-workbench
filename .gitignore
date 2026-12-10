@@ -10,6 +10,10 @@ collector/
 docs/
 assets/screenshots/
 
+# ===== 本地密钥文件（绝不提交） =====
+.env
+.env.*
+
 # ===== 临时文件 / 日志 / 依赖 =====
 *.log
 *.tmp
