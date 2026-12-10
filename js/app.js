@@ -247,8 +247,12 @@
   /* ---------- VIDEO CARD ---------- */
   function videoCard(v) {
     const fav = state.favorites.has(v.id);
+    const coverImg = v.cover_url
+      ? `<img class="cover-img" src="${esc(v.cover_url)}" alt="" loading="lazy" onerror="this.style.display='none'">`
+      : '';
     return `<div class="video-card" data-video="${v.id}">
       <div class="cover" style="background:${v.cover_gradient}">
+        ${coverImg}
         <span class="demo-stamp">${v.data_grade === 'REAL' ? 'REAL 采集' : (v.data_grade === 'N/A' ? 'N/A 部分缺失' : 'DEMO 演示')}</span>
         <span class="brand-stamp">${v.brand}</span>
         <span class="cover-txt">${v.cover_label}</span>
@@ -327,13 +331,19 @@
       ['07 爆款原因', b.reason], ['08 可借鉴创意方向', b.borrow]
     ];
     const gradeText = v.data_grade === 'REAL' ? 'REAL 采集' : (v.data_grade === 'N/A' ? 'N/A 部分缺失' : 'DEMO 演示');
+    const drawerImg = v.cover_url
+      ? `<img class="cover-img" src="${esc(v.cover_url)}" alt="" onerror="this.style.display='none'">`
+      : '';
+    const creatorHtml = v.video_url
+      ? `<a href="${esc(v.video_url)}" target="_blank" style="color:var(--brand)">${esc(v.creator)} ↗</a>`
+      : esc(v.creator);
     $('#drawerBody').innerHTML = `
-      <div class="drawer-cover" style="background:${v.cover_gradient}">${v.cover_label}<span class="demo-stamp">${gradeText}</span></div>
+      <div class="drawer-cover" style="background:${v.cover_gradient}">${drawerImg}${v.cover_label}<span class="demo-stamp">${gradeText}</span></div>
       <div style="display:flex;gap:8px;align-items:center;margin-bottom:14px;">
         <span class="tag">${v.brand}</span><span class="tag cyan">${v.content_type}</span>${gradeBadge(v)}
         <span class="status-pill demo">collection_status: ${isDemoData() ? 'demo' : 'readonly-web'}</span>
       </div>
-      <div class="d-field"><span class="k">达人</span><span class="v"><a href="${v.video_url}" target="_blank" style="color:var(--brand)">${esc(v.creator)} ↗</a> · ${fmt(v.followers)} 粉丝</span></div>
+      <div class="d-field"><span class="k">达人</span><span class="v">${creatorHtml} · ${fmt(v.followers)} 粉丝</span></div>
       <div class="d-field"><span class="k">发布时间</span><span class="v">${v.posted_at ? v.posted_at + ' (UTC)' : 'N/A'}</span></div>
       <div class="d-field"><span class="k">互动数据</span><span class="v">播放 ${num(v.views)} · 赞 ${num(v.likes)} · 评 ${num(v.comments)} · 转 ${num(v.shares)} · 互动率 ${engagement(v)}%</span></div>
       <div class="d-field"><span class="k">BGM</span><span class="v">${esc(v.bgm)}</span></div>
