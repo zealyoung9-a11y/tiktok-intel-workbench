@@ -27,7 +27,8 @@ const DATA_FILE = path.join(ROOT, 'data', 'live.json');
 function normalizeSupabaseUrl(raw) {
   try { return new URL(raw).origin; } catch (_) { return ''; }
 }
-const SUPABASE_URL = normalizeSupabaseUrl(process.env.SUPABASE_URL || '');
+const SUPABASE_URL_RAW = process.env.SUPABASE_URL || '';
+const SUPABASE_URL = normalizeSupabaseUrl(SUPABASE_URL_RAW);
 const SUPABASE_ANON_KEY = process.env.SUPABASE_ANON_KEY || '';
 const CACHE_MS = 60_000;
 let cache = { at: 0, payload: null, source: null };
@@ -153,7 +154,10 @@ const server = http.createServer(async (req, res) => {
       mode: 'public-readonly',
       data_source: result.source,
       supabase_configured: !!(SUPABASE_URL && SUPABASE_ANON_KEY),
-      /* 只返回错误类型，不返回任何 URL / Key / 请求细节，避免泄露凭证。 */
+      /* 只返回存在性/类型，不返回任何 URL / Key 值，避免泄露凭证。 */
+      supabase_url_present: !!SUPABASE_URL_RAW,
+      supabase_url_valid: !!SUPABASE_URL,
+      supabase_key_present: !!SUPABASE_ANON_KEY,
       supabase_error: lastSupabaseError,
       time: new Date().toISOString()
     });
